@@ -176,7 +176,9 @@ main > section,.foot{overflow-x:clip}
 .stk{display:inline-block;background:var(--asfalto);color:var(--papel);font-family:var(--f-goth);font-size:clamp(22px,2.3vw,34px);line-height:1;padding:10px 16px 13px;transform:rotate(var(--r,-4deg));box-shadow:5px 5px 0 rgba(0,0,0,.18)}
 .stk--light{background:var(--papel);color:var(--asfalto)}
 
-/* [CONFIRMAR] visível */
+/* pendências ficam só em comentário no código: o selo nunca aparece */
+.tbc{display:none!important}
+/* (estilo antigo do selo, mantido só por referência) */
 .tbc{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1.3 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:#6E5410;background:rgba(255,210,63,.35);border:1.5px dashed #8A6B14;padding:3px 7px;white-space:nowrap;vertical-align:middle;transform:rotate(-1deg)}
 :is(.bg-asfalto,.bg-muro,.bg-muro2) .tbc{color:var(--amarelo);background:rgba(255,210,63,.08);border-color:rgba(255,210,63,.6)}
 
@@ -412,20 +414,6 @@ html.has-pre body{overflow:hidden}
 .hero__cutwrap{position:absolute;left:-10cqw;right:-10cqw;top:-30cqw;bottom:0;overflow:hidden;z-index:5;pointer-events:none}
 .hero__cut{left:calc(var(--ix) + 10cqw);top:calc(var(--iy) + 30cqw)}
 
-/* =====================================================================
-   7. MANIFESTO (kraft)
-   ===================================================================== */
-.manifesto .ttl{grid-column:1 / span 4;align-self:start;position:relative}
-.man__text{grid-column:5 / span 8;font:800 clamp(1.7rem,3.3vw,3.5rem)/1.08 var(--f-poster);letter-spacing:-.02em}
-.man__text .hot{color:var(--piolho);font-weight:900;font-style:italic;text-transform:uppercase;display:inline-block}
-.man__close{grid-column:5 / span 6;margin-top:clamp(40px,5vw,72px);font:600 clamp(18px,1.3vw + 8px,24px)/1.4 var(--f-text);max-width:38ch}
-.man__stk{margin-top:28px;--r:-5deg}
-.man__star{left:58%;top:-86px;--s:58px}
-.spray{position:relative;display:inline-block;white-space:nowrap}
-.spray__svg{position:absolute;left:-4%;width:108%;height:.5em;bottom:-.26em;overflow:visible;pointer-events:none}
-.spray__svg path{fill:none;stroke:var(--magenta);stroke-width:9;stroke-linecap:round;filter:url(#rough)}
-@media (max-width:767.98px){.manifesto .ttl,.man__text,.man__close{grid-column:1/-1}.man__text{margin-top:36px}}
-
 /* a ÚNICA faixa saturada do site */
 .band-wrap{position:relative;z-index:7;overflow-x:clip;margin:-30px 0 -46px}
 .prova{overflow-x:clip}
@@ -434,36 +422,90 @@ html.has-pre body{overflow:hidden}
 .band__track i{font-style:normal;color:var(--asfalto)}
 
 /* =====================================================================
-   8. A CASA (asfalto + LED hexagonal)
+   8. A CASA — A) tour em vídeo (print 16:9 → tela cheia) · C) "Ficou na dúvida?"
    ===================================================================== */
-.casa{padding-top:calc(var(--sec-pad) + 30px)}
-.casa__text{grid-column:1 / span 5;align-self:start}
-.casa__text .stk{margin-top:26px;--r:-4deg;box-shadow:0 0 0 2px var(--papel),7px 7px 0 var(--teal)}
-.casa__facts{margin-top:clamp(36px,4vw,56px);display:grid;gap:14px}
-.casa__facts li{display:flex;gap:14px;align-items:baseline;font:700 13px/1.4 var(--f-text);letter-spacing:.12em;text-transform:uppercase}
-.casa__facts li::before{content:"✶";color:var(--teal);font-size:16px}
-.casa__facts small{display:block;font-weight:500;letter-spacing:.06em;color:var(--cinza-claro);text-transform:none;font-size:14px}
-.casa__micro{margin-top:30px;max-width:36ch;color:var(--cinza-claro)}
-.casa__vid{margin-top:clamp(40px,5vw,64px);max-width:520px;--r:1.6deg}
-.collage{grid-column:6 / span 7;position:relative;height:clamp(600px,56vw,860px)}
-.collage .print{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z,1)}
-.c-main{--x:16%;--y:5%;--w:44%;--r:-2.2deg;--z:2}
-.c-mural{--x:55%;--y:0%;--w:44%;--r:4deg;--z:1}
-.c-sinuca{--x:0%;--y:62%;--w:38%;--r:-5deg;--z:3}
-.c-cadeira{--x:58%;--y:52%;--w:40%;--r:3deg;--z:3}
-.hex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.3}
-.hex path{fill:none;stroke:#F4F1EA;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.hex__glow{opacity:0;filter:blur(5px)}
-.hex__glow path{stroke:var(--teal);stroke-width:4}
-.c-main .print__media{background:#111}
+.casa{position:relative;padding-top:calc(var(--sec-pad) + 10px);padding-bottom:var(--sec-pad)}
+.ttl__mask{display:block;overflow:hidden;padding:.08em .12em .16em 0;margin:-.08em 0 -.16em}
+.ttl__mask .ttl__main{display:block}
+.tour__head .stk{margin-top:22px;--r:-4deg;box-shadow:0 0 0 2px var(--papel),7px 7px 0 var(--teal)}
+
+/* A · print do tour (estado base: colado na parede, no fluxo) */
+.tour__stage{position:relative;margin-top:clamp(44px,6vw,88px)}
+.tour__print{position:relative;z-index:2;box-sizing:border-box;width:min(56vw,1180px);margin:0 auto;padding:8px;background:var(--papel);transform:rotate(-1.5deg);
+  box-shadow:0 34px 70px -24px rgba(0,0,0,.85),0 3px 8px rgba(0,0,0,.45)}
+.tour__print .tape{z-index:5}
+.tour__media{position:relative;overflow:hidden;aspect-ratio:16/9;background:#0A0909}
+.tour__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tour__shade{position:absolute;inset:auto 0 0;height:58%;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(to top,rgba(10,9,9,.94),rgba(10,9,9,.6) 42%,transparent)}
+.tour__cap{position:absolute;z-index:2;left:var(--margin);bottom:clamp(32px,7vh,84px);pointer-events:none;opacity:0}
+.tour__line{margin:0;font:900 clamp(2.4rem,7.4vw,8rem)/.9 var(--f-poster);letter-spacing:-.04em;color:var(--papel)}
+.tour__meta{margin:14px 0 0;font:700 12px/1.3 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--cinza-2)}
+.tour__after{margin-top:clamp(30px,4vw,52px);text-align:center}
+.tour__after .tour__line{font-size:clamp(2.3rem,6vw,5.4rem)}
+
+/* controles discretos (estilo rótulo) */
+.tour__ctrls{position:absolute;right:10px;bottom:10px;z-index:4;display:flex;gap:6px}
+.tour__ctrls[hidden],.tour__big[hidden]{display:none}
+.tour__btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px 0 10px;font:700 10.5px/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:var(--papel);
+  background:rgba(10,9,9,.74);border:1px solid rgba(244,241,234,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;transition:background-color var(--t-ui) var(--ease-out),color var(--t-ui) var(--ease-out)}
+.tour__btn:hover{background:var(--papel);color:var(--asfalto)}
+.tour__btn:focus-visible{outline:3px solid var(--piolho);outline-offset:2px}
+.tour__btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tour__btn svg path:first-child{fill:currentColor;stroke-width:1.2}
+.tour__btn .i-pause path{fill:none;stroke-width:2.6}
+.tour__btn .i-on,.tour__btn .i-play,.tour__btn.is-on .i-off,.tour__btn.is-paused .i-pause{display:none}
+.tour__btn.is-on .i-on,.tour__btn.is-paused .i-play{display:block}
+.tour__big{position:absolute;inset:0;z-index:3;margin:auto;width:clamp(68px,7vw,96px);height:clamp(68px,7vw,96px);border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:var(--papel);background:var(--piolho-btn);border:2.5px solid var(--vinho);box-shadow:5px 5px 0 var(--vinho);transition:transform var(--t-ui) var(--ease-out)}
+.tour__big:hover{transform:translate(-2px,-2px)}
+.tour__big svg{width:42%;height:42%;margin-left:6%;fill:currentColor}
+
+/* desktop com motion: pin ~150vh. O JS mede o estado inicial e o GSAP leva o print a 100vw × 100svh */
+.tour--pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.tour--pin .tour__head{padding-top:calc(var(--header-h) + 2vh)}
+.tour--pin .tour__stage{position:absolute;inset:0;margin:0;pointer-events:none}
+.tour--pin .tour__print{position:absolute;left:50%;top:0;margin:0;pointer-events:auto;will-change:width,height,top,transform}
+.tour--pin .tour__media{aspect-ratio:auto;height:100%}
+.tour--pin .tour__after{display:none}
+.tour--pin .tour__ctrls{right:clamp(10px,1.4vw,24px);bottom:clamp(10px,1.4vw,24px)}
+
+/* B · Ficou na dúvida? */
+.duv{margin-top:clamp(96px,11vw,170px)}
+.duv__head{display:grid;justify-items:center;gap:16px;text-align:center}
+.duv__ttl{margin:0;font-family:var(--f-goth);font-weight:400;font-size:clamp(3rem,6.6vw,6.8rem);line-height:.9;color:var(--papel)}
+.duv__sub{font:500 clamp(16px,.6vw + 12px,20px)/1.45 var(--f-text);color:var(--cinza-2);max-width:42ch}
+.duv__grid{list-style:none;margin:clamp(56px,7vw,110px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:clamp(28px,3.2vw,60px);align-items:start}
+.duv__card{display:flex;flex-direction:column;min-width:0}
+.duv__card--1{--r:-1.8deg}
+.duv__card--2{--r:1.5deg;margin-top:clamp(40px,5.5vw,96px)}
+.duv__card--3{--r:-1deg;margin-top:clamp(10px,1.4vw,24px)}
+.duv__q{margin:0;font:600 clamp(14px,.55vw + 9px,19px)/1.3 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--cinza-2)}
+.duv__qt{position:relative;display:inline-block;white-space:nowrap}
+.duv__strike{position:absolute;left:-3%;top:50%;width:106%;max-width:none;height:.8em;transform:translateY(-42%);overflow:visible;pointer-events:none}
+.duv__strike path{fill:none;stroke:var(--piolho);stroke-width:3.6;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#rough)}
+.duv__a{margin:14px 0 0;overflow:hidden;padding-bottom:.1em;font:800 clamp(1.55rem,1.5vw + .8rem,2.4rem)/1.04 var(--f-poster);letter-spacing:-.025em;color:var(--papel)}
+.duv__a span{display:block}
+.duv__sup{margin:12px 0 0;max-width:40ch;font:500 15px/1.5 var(--f-text);color:var(--cinza-2)}
+.duv__print{margin-top:30px}
+.duv__rev{margin:24px 0 0;padding-left:14px;border-left:2px solid var(--piolho);max-width:38ch}
+.duv__rev p{margin:0;font:italic 500 14px/1.5 var(--f-text);color:var(--papel)}
+.duv__rev footer{margin-top:6px;font:700 11px/1.3 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--cinza-2)}
+.duv__end{margin-top:clamp(84px,10vw,150px);display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+.duv__close{margin:0;max-width:17ch;font:900 clamp(2.1rem,4.6vw,4.8rem)/.96 var(--f-poster);letter-spacing:-.035em;color:var(--papel)}
+.duv__more{font:700 13px/1.3 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--papel)}
+
 @media (max-width:1023.98px){
-  .casa__text{grid-column:1/-1}
-  .collage{grid-column:1/-1;height:auto;margin-top:64px;display:grid;grid-template-columns:repeat(6,1fr)}
-  .collage .print{position:relative;left:auto;top:auto;width:auto}
-  .c-main{grid-column:1 / span 5}
-  .c-mural{grid-column:2 / span 5;margin-top:-28px}
-  .c-sinuca{grid-column:1 / span 4;margin-top:-20px}
-  .c-cadeira{grid-column:3 / span 4;margin-top:-30px}
+  .tour__print{width:92vw}
+  .duv__grid{grid-template-columns:1fr;gap:88px;max-width:600px;margin-inline:auto}
+  .duv__card--2,.duv__card--3{margin-top:0}
+  .duv__card--1 .duv__print,.duv__card--2 .duv__print{width:86%}
+  .duv__card--2 .duv__print{margin-left:auto}
+}
+@media (max-width:767.98px){
+  .casa{padding-top:calc(var(--sec-pad) * .72)}
+  .tour__ctrls{right:8px;bottom:8px}
+  .tour__btn{min-height:36px;padding:0 10px 0 8px;font-size:10px;letter-spacing:.12em}
+  .tour__after{text-align:left}
 }
 
 /* =====================================================================
@@ -844,7 +886,6 @@ html.m-anim .hx__tag{-webkit-mask-image:linear-gradient(90deg,#000 0 var(--sp,12
 .hx__corner--r{right:var(--margin)}
 .hx__corner svg{width:22px;height:22px;flex:none}
 .hx__corner svg path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
-.manifesto{z-index:2}
 @media (max-width:1023.98px) and (orientation:portrait){.hx__side,.hx__thumb--casa{display:none}}
 @media (max-width:767.98px){
   .hx__side,.hx__thumb--casa,.hx__corner--r{display:none}
@@ -1063,12 +1104,12 @@ html{background:var(--parede)}
 <!-- MENU MOBILE -->
 <div class="menu bg-muro" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
   <ul class="menu__links">
-    <li><a href="#obras"><small>04</small>Obras</a></li>
-    <li><a href="#servicos"><small>06</small>Serviços</a></li>
-    <li><a href="#plano"><small>07</small>Planos</a></li>
-    <li><a href="#curso"><small>08</small>Curso</a></li>
-    <li><a href="#capilar"><small>09</small>Capilar</a></li>
-    <li><a href="#visite"><small>11</small>Visite</a></li>
+    <li><a href="#obras"><small>03</small>Obras</a></li>
+    <li><a href="#servicos"><small>05</small>Serviços</a></li>
+    <li><a href="#plano"><small>06</small>Planos</a></li>
+    <li><a href="#curso"><small>07</small>Curso</a></li>
+    <li><a href="#capilar"><small>08</small>Capilar</a></li>
+    <li><a href="#visite"><small>10</small>Visite</a></li>
   </ul>
   <div class="menu__foot">
     <p class="status" data-status><span class="status__dot"></span><span class="status__txt">Horário de hoje</span></p>
@@ -1107,80 +1148,94 @@ html{background:var(--parede)}
   <div class="hx3__phones" aria-hidden="true"></div>
 </section>
 
-<!-- ===================================================================
-     02 · MANIFESTO (kraft)
-     =================================================================== -->
-<section class="manifesto sec bg-muro" id="manifesto" aria-labelledby="manifesto-h">
-  <svg class="edge edge--torn" data-edge="torn" data-fill="#1A1718" data-seed="2" aria-hidden="true"></svg>
-  <div class="wrap grid">
-    <div class="ttl">
-      <svg class="doodle man__star" data-doodle="asterisk" viewBox="0 0 100 100" aria-hidden="true"></svg>
-      <h2 class="ttl__main" id="manifesto-h">O plano A</h2>
-      <span class="ttl__sup">02 · Manifesto</span>
-      <span class="ttl__bar" aria-hidden="true"></span>
-      <span class="stk man__stk">Desde a garagem</span>
-    </div>
-    <p class="man__text" data-words>Nunca existiu <span class="hot worn">plano B.</span> A Piolho começou na garagem de casa, com uma cadeira e uma certeza: <span class="hot worn">cabelo também é arte.</span> Hoje são mais de 12 cadeiras, paredes grafitadas e um palco nacional. A regra continua a mesma: aqui <span class="hot worn">ninguém sai igual</span> a ninguém.</p>
-    <p class="man__close">Tem algo em você que técnica nenhuma <span class="spray">copia.<svg class="spray__svg" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 15 C 58 6, 118 21, 176 12 S 268 8, 294 15"/></svg></span> A gente só deixa aparecer.</p>
-  </div>
-</section>
-
-<!-- a única faixa saturada do site (move com o scroll) -->
+<!-- a única faixa saturada do site (move com o scroll): dobradiça entre o hero e A Casa -->
 <div class="band-wrap"><div class="band" aria-hidden="true"><div class="band__track">
   <span>Corte</span><i>✶</i><span>Barba</span><i>✶</i><span>Crazy Color</span><i>✶</i><span>Nevou</span><i>✶</i><span>Prótese capilar</span><i>✶</i><span>Curso</span><i>✶</i>
   <span>Corte</span><i>✶</i><span>Barba</span><i>✶</i><span>Crazy Color</span><i>✶</i><span>Nevou</span><i>✶</i><span>Prótese capilar</span><i>✶</i><span>Curso</span><i>✶</i>
 </div></div></div>
 
 <!-- ===================================================================
-     03 · A CASA (asfalto + LED hexagonal + prints colados)
+     02 · A CASA — 2 momentos
+     A) tour em vídeo: print 16:9 colado → tela cheia com o scroll (pin só no desktop com motion)
+     B) "Ficou na dúvida?": 3 dúvidas riscadas em vermelho + resposta + foto + avaliação real
      =================================================================== -->
-<section class="casa sec bg-asfalto" id="casa" aria-labelledby="casa-h">
+<section class="casa bg-asfalto" id="casa" aria-labelledby="casa-h">
   <svg class="edge edge--torn" data-edge="torn" data-fill="#121011" data-seed="3" aria-hidden="true"></svg>
-  <div class="wrap grid">
-    <div class="casa__text">
-      <h2 class="ttl" id="casa-h"><span class="ttl__main">A Casa</span><span class="ttl__sup">03 · Fev/2024</span><span class="ttl__bar" aria-hidden="true"></span><span class="stk">Uma barbearia com alma de galeria</span></h2>
-      <ul class="casa__facts">
-        <li><span><span data-count="12" data-prefix="+">+12</span> cadeiras premium<small>Kixiki, pretas com detalhe vermelho</small></span></li>
-        <li><span>Grafite nas paredes<small>assinado por @diegodiant</small></span></li>
-        <li><span>Luz em grade hexagonal<small>LED no teto inteiro</small></span></li>
-        <li><span>Sinuca na espera<small>PlayStation <span class="tbc">a confirmar</span></small></span></li>
-        <li><span>Acessível para cadeira de rodas<small>entrada, banheiro, assento e vaga</small></span></li>
-      </ul>
-      <p class="casa__micro">Entrou, sentiu. A espera vira rolê e o corte vira experiência.</p>
-      <figure class="print casa__vid">
-        <span class="tape tape--tl" aria-hidden="true"></span>
-        <div class="print__media" style="--ar:16/9">
-          <video muted playsinline loop preload="none" poster="assets/img/casa-grafite-retratos.webp" data-autoplay aria-label="Tour pela Piolho: grafites, bancada de ferramentas, cadeira com o lettering Piolho e a mesa de sinuca." width="1276" height="720"><source src="assets/video/casa-tour.mp4" type="video/mp4"></video>
-        </div>
-        <figcaption class="print__cap">Tour da casa</figcaption>
-      </figure>
+
+  <!-- A · TOUR EM VÍDEO -->
+  <div class="tour">
+    <div class="wrap tour__head">
+      <h2 class="ttl" id="casa-h"><span class="ttl__mask"><span class="ttl__main">A Casa</span></span><span class="ttl__sup">02 · Nova casa desde fev/2024</span><span class="ttl__bar" aria-hidden="true"></span><span class="stk">Uma barbearia com alma de galeria</span></h2>
     </div>
-    <div class="collage">
-      <figure class="print c-main">
-        <span class="tape tape--t" aria-hidden="true"></span>
-        <div class="print__media" style="--ar:4/5">
-          <img src="assets/img/casa-corredor-led-720.webp" srcset="assets/img/casa-corredor-led-720.webp 720w, assets/img/casa-corredor-led-1400.webp 1400w" sizes="(min-width:1024px) 26vw, 80vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Corredor da Piolho com cadeiras de barbeiro pretas e vermelhas, paredes grafitadas e o teto de LED em grade hexagonal.">
-          <svg class="hex" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="hex__glow"></g><g class="hex__lines"></g></svg>
+    <div class="tour__stage">
+      <figure class="tour__print">
+        <span class="tape tape--tl" aria-hidden="true"></span>
+        <span class="tape tape--tr" aria-hidden="true"></span>
+        <div class="tour__media">
+          <!-- desktop: 1280 · mobile: 480 (o JS troca a fonte e só carrega perto da tela) -->
+          <video class="tour__video" muted loop playsinline preload="none" controls poster="assets/img/piolho-tour-poster.webp" width="1280" height="720" aria-label="Tour em vídeo pela Piolho Barber Shop" data-src-mob="assets/video/piolho-tour-480.mp4" data-poster-mob="assets/img/piolho-tour-poster-480.webp"><source src="assets/video/piolho-tour-1280.mp4" type="video/mp4"></video>
+          <div class="tour__shade" aria-hidden="true"></div>
+          <div class="tour__cap" aria-hidden="true"><p class="tour__line">Entrou, sentiu.</p><p class="tour__meta">Tour · 44s · Jaraguá do Sul</p></div>
+          <button class="tour__big" type="button" data-tour="big" aria-label="Tocar o tour em vídeo" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <div class="tour__ctrls" hidden>
+            <button class="tour__btn" type="button" data-tour="sound"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Ativar som</span></button>
+            <button class="tour__btn" type="button" data-tour="play"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Pausar</span></button>
+          </div>
         </div>
       </figure>
-      <figure class="print c-mural">
-        <span class="tape tape--tr" aria-hidden="true"></span>
-        <div class="print__media" style="--ar:4/3"><img src="assets/img/casa-mural-brighter-day.webp" width="1276" height="720" loading="lazy" decoding="async" alt="Mural grafitado com a frase For every dark night there's a brighter day e o lettering Piolho em estilo gótico." style="object-position:30% 50%"></div>
-      </figure>
-      <figure class="print c-sinuca">
-        <span class="tape tape--tl" aria-hidden="true"></span>
-        <div class="print__media" style="--ar:4/3"><img src="assets/img/casa-sinuca.webp" width="1276" height="720" loading="lazy" decoding="async" alt="Mesa de sinuca na área de espera da barbearia."></div>
-      </figure>
-      <figure class="print c-cadeira">
-        <span class="tape tape--br" aria-hidden="true"></span>
-        <div class="print__media" style="--ar:4/3"><img src="assets/img/casa-cadeira-piolho.webp" width="1276" height="720" loading="lazy" decoding="async" alt="Encosto de cadeira de barbeiro vermelho com o lettering Piolho Barber Shop bordado."></div>
-      </figure>
+      <div class="tour__after wrap"><p class="tour__line">Entrou, sentiu.</p><p class="tour__meta">Tour · 44s · Jaraguá do Sul</p></div>
+    </div>
+  </div>
+
+  <!-- B · FICOU NA DÚVIDA? -->
+  <div class="duv wrap">
+    <header class="duv__head">
+      <h3 class="duv__ttl" id="duv-h">Ficou na dúvida?</h3>
+      <p class="duv__sub">As 3 perguntas que todo mundo faz antes de trocar de barbeiro.</p>
+    </header>
+    <ol class="duv__grid">
+      <li class="duv__card duv__card--1">
+        <h4 class="duv__q"><span class="duv__qt">E se eu não gostar do corte?<svg class="duv__strike" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 52 7, 104 15, 158 10 S 254 8, 297 11"/></svg></span></h4>
+        <p class="duv__a"><span>Aqui quem corta já levou o trabalho pro palco.</span></p>
+        <p class="duv__sup">Técnica apresentada na Barber Week 2026 e nota 4,9 de 274 clientes no Google.</p>
+        <figure class="print duv__print">
+          <span class="tape tape--t" aria-hidden="true"></span>
+          <div class="print__media" style="--ar:4/5"><img src="assets/img/casa-barba-720.webp" srcset="assets/img/casa-barba-720.webp 720w, assets/img/casa-barba-1200.webp 1200w" sizes="(min-width:1024px) 28vw, (min-width:768px) 60vw, 86vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Barbeiro da Piolho fazendo a barba de um cliente"></div>
+        </figure>
+        <blockquote class="duv__rev"><p>“Atendimento incrível, serviço impecável e o espaço é de primeira.”</p><footer>— Cliente · Google</footer></blockquote>
+      </li>
+      <li class="duv__card duv__card--2">
+        <h4 class="duv__q"><span class="duv__qt">Vou ter que esperar muito?<svg class="duv__strike" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 64 13, 120 7, 176 11 S 262 13, 297 9"/></svg></span></h4>
+        <p class="duv__a"><span>Mais de 12 cadeiras e horário marcado.</span></p>
+        <p class="duv__sup">Agende pelo WhatsApp e chegue no seu horário. Se rolar espera, o lounge tem sofá, TV, sinuca e pebolim.</p>
+        <figure class="print duv__print">
+          <span class="tape tape--tr" aria-hidden="true"></span>
+          <div class="print__media" style="--ar:4/5"><img src="assets/img/casa-salao-720.webp" srcset="assets/img/casa-salao-720.webp 720w, assets/img/casa-salao-1200.webp 1200w" sizes="(min-width:1024px) 28vw, (min-width:768px) 60vw, 86vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Salão da Piolho Barber Shop com teto de LED hexagonal e cadeiras vermelhas e pretas"></div>
+        </figure>
+        <blockquote class="duv__rev"><p>“Melhor barbearia com os melhores barbeiros da cidade e região!”</p><footer>— Cliente · Google</footer></blockquote>
+      </li>
+      <li class="duv__card duv__card--3">
+        <h4 class="duv__q"><span class="duv__qt">É um lugar bom de ficar?<svg class="duv__strike" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 48 8, 110 14, 164 10 S 250 12, 297 10"/></svg></span></h4>
+        <p class="duv__a"><span>Ambiente de casa. Com direito a mascote.</span></p>
+        <!-- PENDENTE: nome do cachorro. Quando chegar, trocar "o mascote da casa" pelo nome. -->
+        <p class="duv__sup">Grafite nas paredes, poltronas vermelhas, luz pensada pra cada detalhe e o mascote da casa te esperando no chão.</p>
+        <figure class="print duv__print">
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <div class="print__media" style="--ar:4/5"><img src="assets/img/casa-mascote-720.webp" srcset="assets/img/casa-mascote-720.webp 720w, assets/img/casa-mascote-1200.webp 1200w" sizes="(min-width:1024px) 32vw, (min-width:768px) 64vw, 90vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Mascote da Piolho deitado no chão da barbearia"></div>
+        </figure>
+        <blockquote class="duv__rev"><p>“Super recomendo, ambiente top, recepção top.”</p><footer>— Cliente · Google</footer></blockquote>
+      </li>
+    </ol>
+    <div class="duv__end">
+      <p class="duv__close">Tirou a dúvida? Agora é sentar na cadeira.</p>
+      <a class="btn btn--red btn--lg" data-roll data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho,%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!" target="_blank" rel="noopener">Agendar meu horário</a>
+      <a class="duv__more ulink" href="https://www.google.com/maps/place/Piolho+Barber+Shop+-+Barbearia/@-26.4808207,-49.0630857,15z/data=!4m6!3m5!1s0x94de9504d239520b:0x679d390ce9ebe81c!8m2!3d-26.4808207!4d-49.0630857!16s%2Fg%2F11gsbbc0hs" target="_blank" rel="noopener">Ver as 274 avaliações no Google <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 
 <!-- ===================================================================
-     04 · OBRAS (concreto + explosão de spray · trilho horizontal fixado)
+     03 · OBRAS (concreto + explosão de spray · trilho horizontal fixado)
      =================================================================== -->
 <section class="obras bg-muro2" id="obras" aria-labelledby="obras-h">
   <svg class="edge edge--drip" data-edge="drip" data-fill="#121011" data-seed="8" aria-hidden="true"></svg>
@@ -1193,7 +1248,7 @@ html{background:var(--parede)}
         <div class="print__media"><img src="assets/img/obra-tigre-02-720.webp" width="720" height="900" loading="lazy" decoding="async" alt="Hair Art com listras de tigre pintadas no cabelo raspado, em preto e branco."></div>
       </figure>
       <div class="obras__head">
-        <h2 class="ttl" id="obras-h"><span class="ttl__main">Cada cabeça, uma tela.</span><span class="ttl__sup">04 · Obras</span><span class="ttl__bar" aria-hidden="true"></span></h2>
+        <h2 class="ttl" id="obras-h"><span class="ttl__main">Cada cabeça, uma tela.</span><span class="ttl__sup">03 · Obras</span><span class="ttl__bar" aria-hidden="true"></span></h2>
         <p class="lede">Deixe a arte falar por você. Cores que impactam, traço autoral e a assinatura de quem já levou isso ao palco.</p>
       </div>
     </div>
@@ -1267,7 +1322,7 @@ html{background:var(--parede)}
 </section>
 
 <!-- ===================================================================
-     05 · O ARTISTA (pôster "PLANO A" sobre kraft)
+     04 · O ARTISTA (pôster "PLANO A" sobre kraft)
      =================================================================== -->
 <section class="artista sec bg-muro" id="artista" aria-labelledby="artista-h">
   <svg class="edge edge--torn" data-edge="torn" data-fill="#1A1718" data-seed="12" aria-hidden="true"></svg>
@@ -1285,16 +1340,16 @@ html{background:var(--parede)}
 
     <div class="grid art__body">
       <div class="art__lede">
-        <p class="ttl__sup">05 · O Artista</p>
+        <p class="ttl__sup">04 · O Artista</p>
         <p class="lede">A disciplina que leva ao palco é a mesma que senta com você na cadeira: precisão, constância e zero corpo mole.</p>
         <p class="label muted" style="margin-top:18px">Fundador · Barbeiro · Artista da cor</p>
-        <span class="tbc">Técnico educador Garden For Men a confirmar</span>
+        <!-- PENDENTE: confirmar o título "Técnico educador Garden For Men" -->
       </div>
       <div class="tl">
         <svg class="tl__line" aria-hidden="true" preserveAspectRatio="none"><path d=""/></svg>
         <ol aria-label="Da garagem ao palco">
           <li class="tl__item">
-            <p class="tl__when"><svg class="doodle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg>Garagem</p> <span class="tbc">ano a confirmar</span>
+            <p class="tl__when"><svg class="doodle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg>Garagem</p> <!-- PENDENTE: ano da garagem -->
             <h3 class="tl__what">Uma cadeira e uma certeza</h3>
             <p>Antes das paredes grafitadas, era uma cadeira na garagem e a decisão de não ter plano B.</p>
           </li>
@@ -1324,7 +1379,7 @@ html{background:var(--parede)}
 </section>
 
 <!-- ===================================================================
-     06 · SERVIÇOS — cardápio lambe-lambe no muro escuro
+     05 · SERVIÇOS — cardápio lambe-lambe no muro escuro
      =================================================================== -->
 <section class="servicos sec bg-asfalto" id="servicos" aria-labelledby="servicos-h">
   <svg class="edge edge--torn" data-edge="torn" data-fill="#121011" data-seed="21" aria-hidden="true"></svg>
@@ -1338,7 +1393,7 @@ html{background:var(--parede)}
       </a>
       <div class="paper" data-torn="31">
         <div class="svc__head">
-          <h2 class="ttl" id="servicos-h"><span class="ttl__main">O cardápio</span><span class="ttl__sup">06 · Serviços</span><span class="ttl__bar" aria-hidden="true"></span></h2>
+          <h2 class="ttl" id="servicos-h"><span class="ttl__main">O cardápio</span><span class="ttl__sup">05 · Serviços</span><span class="ttl__bar" aria-hidden="true"></span></h2>
           <p class="body">Do degradê no zero ao cabelo que vira assunto. Escolha o serviço, toque em agendar e a gente confirma o horário no WhatsApp.</p>
         </div>
         <ol class="svc__list">
@@ -1347,7 +1402,7 @@ html{background:var(--parede)}
             <h3 class="svc__name"><span>Corte</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
             <button class="svc__toggle" type="button" aria-expanded="false" aria-label="Ver foto: corte">+</button>
             <p class="svc__desc">Máquina, tesoura e navalha no formato do seu rosto. Do degradê ao mullet.</p>
-            <p class="svc__meta"><span>— min · R$ —</span><span class="tbc">a confirmar</span></p>
+            <p class="svc__meta"><span>Valor e tempo no WhatsApp</span><!-- PENDENTE: duração e preço --></p>
             <a class="svc__go" data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho,%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!" target="_blank" rel="noopener" aria-label="Agendar corte"><span>Agendar</span><span aria-hidden="true">→</span></a>
             <div class="svc__photo"><figure class="print"><div class="print__media" style="--ar:1/1"><img src="assets/img/mullet-perfil-720.webp" width="720" height="720" loading="lazy" decoding="async" alt="Mullet texturizado com degradê na lateral, visto de perfil."></div></figure></div>
           </li>
@@ -1356,7 +1411,7 @@ html{background:var(--parede)}
             <h3 class="svc__name"><span>Barba</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
             <button class="svc__toggle" type="button" aria-expanded="false" aria-label="Ver foto: barba">+</button>
             <p class="svc__desc">Desenho, alinhamento e acabamento. A barba no mesmo nível do corte.</p>
-            <p class="svc__meta"><span>— min · R$ —</span><span class="tbc">a confirmar</span></p>
+            <p class="svc__meta"><span>Valor e tempo no WhatsApp</span><!-- PENDENTE: duração e preço --></p>
             <a class="svc__go" data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho,%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!" target="_blank" rel="noopener" aria-label="Agendar barba"><span>Agendar</span><span aria-hidden="true">→</span></a>
             <div class="svc__photo"><figure class="print"><div class="print__media" style="--ar:720/756"><img src="assets/img/corte-fade-grisalho-720.webp" width="720" height="756" loading="lazy" decoding="async" alt="Cliente grisalho com barba alinhada e degradê alto na lateral."></div></figure></div>
           </li>
@@ -1365,7 +1420,7 @@ html{background:var(--parede)}
             <h3 class="svc__name"><span>Corte + Barba</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
             <button class="svc__toggle" type="button" aria-expanded="false" aria-label="Ver foto: corte e barba">+</button>
             <p class="svc__desc">O combo pra sair pronto: cabelo e barba conversando entre si.</p>
-            <p class="svc__meta"><span>— min · R$ —</span><span class="tbc">a confirmar</span></p>
+            <p class="svc__meta"><span>Valor e tempo no WhatsApp</span><!-- PENDENTE: duração e preço --></p>
             <a class="svc__go" data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho,%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!" target="_blank" rel="noopener" aria-label="Agendar corte e barba"><span>Agendar</span><span aria-hidden="true">→</span></a>
             <div class="svc__photo"><figure class="print"><div class="print__media" style="--ar:4/5"><img src="assets/img/crop-fade-oculos-720.webp" width="720" height="900" loading="lazy" decoding="async" alt="Cliente de óculos esportivos com crop e degradê, cavanhaque e bigode desenhados."></div></figure></div>
           </li>
@@ -1374,7 +1429,7 @@ html{background:var(--parede)}
             <h3 class="svc__name"><span>Nevou</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
             <button class="svc__toggle" type="button" aria-expanded="false" aria-label="Ver foto: nevou">+</button>
             <p class="svc__desc">Platinado branco gelo. O clássico de fim de ano, com cuidado com o fio.</p>
-            <p class="svc__meta"><span>— min · R$ —</span><span class="tbc">a confirmar</span></p>
+            <p class="svc__meta"><span>Valor e tempo no WhatsApp</span><!-- PENDENTE: duração e preço --></p>
             <a class="svc__go" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20garantir%20meu%20nevou." target="_blank" rel="noopener" aria-label="Agendar nevou"><span>Agendar</span><span aria-hidden="true">→</span></a>
             <div class="svc__photo"><figure class="print"><div class="print__media" style="--ar:4/5"><img src="assets/img/nevou-01-720.webp" width="720" height="900" loading="lazy" decoding="async" alt="Corte curto platinado em branco gelo."></div></figure></div>
           </li>
@@ -1383,7 +1438,7 @@ html{background:var(--parede)}
             <h3 class="svc__name"><span>Crazy Color / Hair Art</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
             <button class="svc__toggle" type="button" aria-expanded="false" aria-label="Ver foto: Crazy Color">+</button>
             <p class="svc__desc">Cor autoral, desenho e pintura na cabeça. A gente cria junto com você.</p>
-            <p class="svc__meta"><span>Sob avaliação</span><span class="tbc">a confirmar</span></p>
+            <p class="svc__meta"><span>Sob avaliação</span><!-- PENDENTE: valor e duração --></p>
             <a class="svc__go" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20fazer%20um%20Crazy%20Color%2C%20me%20passa%20os%20valores%3F" target="_blank" rel="noopener" aria-label="Agendar Crazy Color"><span>Agendar</span><span aria-hidden="true">→</span></a>
             <div class="svc__photo"><figure class="print"><div class="print__media" style="--ar:4/5"><img src="assets/img/obra-tigre-02-720.webp" width="720" height="900" loading="lazy" decoding="async" alt="Hair Art com listras de tigre em vermelho, amarelo e preto."></div></figure></div>
           </li>
@@ -1391,8 +1446,8 @@ html{background:var(--parede)}
             <span class="svc__n" aria-hidden="true">06</span>
             <h3 class="svc__name"><span>Penteado &amp; finalização</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
             <button class="svc__toggle" type="button" aria-expanded="false" aria-label="Ver foto: penteado">+</button>
-            <p class="svc__desc">Textura e movimento pra ocasião. Quem atende e como funciona: <span class="tbc">a confirmar</span></p>
-            <p class="svc__meta"><span>— min · R$ —</span><span class="tbc">a confirmar</span></p>
+            <p class="svc__desc">Textura e movimento pra ocasião.</p><!-- PENDENTE: quem atende o penteado e como funciona -->
+            <p class="svc__meta"><span>Valor e tempo no WhatsApp</span><!-- PENDENTE: duração e preço --></p>
             <a class="svc__go" data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho,%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!" target="_blank" rel="noopener" aria-label="Agendar penteado"><span>Agendar</span><span aria-hidden="true">→</span></a>
             <div class="svc__photo"><figure class="print"><div class="print__media" style="--ar:1/1"><img src="assets/img/mullet-costas-720.webp" width="720" height="720" loading="lazy" decoding="async" alt="Mullet preto finalizado com textura, visto de trás."></div></figure></div>
           </li>
@@ -1401,7 +1456,7 @@ html{background:var(--parede)}
             <h3 class="svc__name"><span>Prótese capilar</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
             <button class="svc__toggle" type="button" aria-expanded="false" aria-label="Ver foto: espaço reservado">+</button>
             <p class="svc__desc">Solução natural para calvície e falhas, com avaliação reservada.</p>
-            <p class="svc__meta"><span>Sob avaliação</span><span class="tbc">a confirmar</span></p>
+            <p class="svc__meta"><span>Sob avaliação</span><!-- PENDENTE: valor e duração --></p>
             <a class="svc__go" href="#capilar" aria-label="Saber mais sobre prótese capilar"><span>Saber mais</span><span aria-hidden="true">→</span></a>
             <div class="svc__photo"><figure class="print"><div class="print__media" style="--ar:16/9"><img src="assets/img/casa-cadeiras.webp" width="1276" height="720" loading="lazy" decoding="async" alt="Cadeiras de barbeiro pretas e vermelhas da Piolho."></div></figure></div>
           </li>
@@ -1412,24 +1467,24 @@ html{background:var(--parede)}
 </section>
 
 <!-- ===================================================================
-     07 · 08 · 09 — PLANO (lima) · CURSO (amarelo) · CAPILAR (neutro): pôsteres colados no concreto
+     06 · 07 · 08 — PLANO (lima) · CURSO (amarelo) · CAPILAR (neutro): pôsteres colados no concreto
      =================================================================== -->
 <section class="parte sec bg-muro2" id="faca-parte" aria-labelledby="parte-h">
   <svg class="edge edge--drip" data-edge="drip" data-fill="#121011" data-seed="34" aria-hidden="true"></svg>
   <div class="wrap">
-    <h2 class="ttl" id="parte-h"><span class="ttl__main">Faça parte</span><span class="ttl__sup">07 Plano · 08 Curso · 09 Capilar</span><span class="ttl__bar" aria-hidden="true"></span></h2>
+    <h2 class="ttl" id="parte-h"><span class="ttl__main">Faça parte</span><span class="ttl__sup">06 Plano · 07 Curso · 08 Capilar</span><span class="ttl__bar" aria-hidden="true"></span></h2>
     <div class="grid wall3">
       <article class="lp lp--plano" id="plano" aria-labelledby="plano-h">
         <span class="tape tape--tl" aria-hidden="true"></span><span class="tape tape--tr" aria-hidden="true"></span>
         <div class="lp__paste">
           <div class="paper" data-torn="41">
-            <div class="lp__top"><span>07 · Plano fidelidade</span><span>Lambe Nº 01</span></div>
+            <div class="lp__top"><span>06 · Plano fidelidade</span><span>Lambe Nº 01</span></div>
             <h3 class="lp__title" id="plano-h">Seu cabelo sempre <span class="hl">no ponto.</span></h3>
             <p class="lp__sub">Sem pensar no preço toda vez. Cortes ilimitados + vantagens de casa.</p>
             <ul class="lp__list">
               <li><span>Cortes ilimitados no mês</span><span>Incluso</span></li>
-              <li><span>Vantagens exclusivas</span><span class="tbc">a confirmar</span></li>
-              <li><span>Valor mensal</span><span class="tbc">a confirmar</span></li>
+              <li><span>Vantagens exclusivas</span><span>Sob consulta</span><!-- PENDENTE: lista de vantagens do plano --></li>
+              <li><span>Valor mensal</span><span>Sob consulta</span><!-- PENDENTE: valor mensal do plano --></li>
             </ul>
             <div class="lp__foot"><a class="btn btn--ink btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20dos%20planos%20mensais." target="_blank" rel="noopener">Quero assinar o plano</a></div>
           </div>
@@ -1441,7 +1496,7 @@ html{background:var(--parede)}
         <span class="tape tape--t" aria-hidden="true"></span>
         <div class="lp__paste">
           <div class="paper paper--kraft" data-torn="52">
-            <div class="lp__top"><span>08 · Curso Barbeiro de Sucesso</span><span>Presencial</span></div>
+            <div class="lp__top"><span>07 · Curso Barbeiro de Sucesso</span><span>Presencial</span></div>
             <h3 class="lp__title" id="curso-h">Pra quem quer viver da tesoura, <span class="hl" style="--hl:var(--amarelo)">não de bico.</span></h3>
             <p class="lp__sub">Curso presencial com quem saiu da garagem e chegou ao palco. Técnica, postura e o caminho pra construir o seu nome.</p>
             <ol class="lp__pas">
@@ -1451,9 +1506,9 @@ html{background:var(--parede)}
             </ol>
             <ul class="lp__list">
               <li><span>Formato</span><span>Presencial · Jaraguá do Sul</span></li>
-              <li><span>Próxima turma</span><span class="tbc">a confirmar</span></li>
-              <li><span>Carga horária</span><span class="tbc">a confirmar</span></li>
-              <li><span>Investimento</span><span class="tbc">a confirmar</span></li>
+              <li><span>Próxima turma</span><span>Sob consulta</span><!-- PENDENTE: data da próxima turma --></li>
+              <li><span>Carga horária</span><span>Sob consulta</span><!-- PENDENTE: carga horária do curso --></li>
+              <li><span>Investimento</span><span>Sob consulta</span><!-- PENDENTE: investimento do curso --></li>
             </ul>
             <div class="lp__foot"><a class="btn btn--ink btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Tenho%20interesse%20no%20curso%20Barbeiro%20de%20Sucesso." target="_blank" rel="noopener">Quero minha vaga</a></div>
           </div>
@@ -1465,13 +1520,13 @@ html{background:var(--parede)}
         <span class="tape tape--tl" aria-hidden="true"></span>
         <div class="lp__paste">
           <div class="paper" data-torn="63">
-            <div class="lp__top"><span>09 · Prótese capilar</span><span>Atendimento reservado</span></div>
+            <div class="lp__top"><span>08 · Prótese capilar</span><span>Atendimento reservado</span></div>
             <h3 class="lp__title" id="capilar-h">Cabelo de volta. Confiança também.</h3>
             <p class="lp__sub">Prótese capilar com aparência natural, aplicada com discrição. Avaliação reservada e sem compromisso.</p>
             <ul class="lp__list">
               <li><span>Aparência natural</span><span aria-hidden="true">✓</span></li>
               <li><span>Aplicação discreta</span><span aria-hidden="true">✓</span></li>
-              <li><span>Valores</span><span class="tbc">a confirmar</span></li>
+              <li><span>Valores</span><span>Sob consulta</span><!-- PENDENTE: valores da prótese capilar --></li>
             </ul>
             <div class="lp__foot"><a class="btn btn--ink btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20reservada%20de%20pr%C3%B3tese%20capilar." target="_blank" rel="noopener">Agendar avaliação reservada</a></div>
           </div>
@@ -1486,12 +1541,12 @@ html{background:var(--parede)}
 </section>
 
 <!-- ===================================================================
-     10 · PROVA (asfalto)
+     09 · PROVA (asfalto)
      =================================================================== -->
 <section class="prova sec bg-asfalto" id="prova" aria-labelledby="prova-h">
   <svg class="edge edge--torn" data-edge="torn" data-fill="#121011" data-seed="45" aria-hidden="true"></svg>
   <div class="wrap">
-    <div class="ttl"><p class="ttl__main">Quem senta, volta</p><span class="ttl__sup">10 · Prova</span><span class="ttl__bar" aria-hidden="true"></span></div>
+    <div class="ttl"><p class="ttl__main">Quem senta, volta</p><span class="ttl__sup">09 · Prova</span><span class="ttl__bar" aria-hidden="true"></span></div>
     <div class="grid prova__top">
       <h2 class="prova__num" id="prova-h">
         <svg class="doodle pv-s1" data-doodle="star" viewBox="0 0 100 100" aria-hidden="true"></svg>
@@ -1531,20 +1586,20 @@ html{background:var(--parede)}
     <div class="team__head"><h3 class="label">A equipe</h3></div>
     <ul class="team__list">
       <li><div><b>Cleiton Ricardo Defante</b><span class="s">Fundador · Crazy Color &amp; Hair Art</span></div><span class="label muted">@cleitonricardodefante</span></li>
-      <li><div><b>Spezia</b><span class="s">Barbeiro · citado nas avaliações</span></div><span class="tbc">especialidade a confirmar</span></li>
-      <li><div><b>Equipe completa</b><span class="s">Nomes, fotos e especialidades</span></div><span class="tbc">a confirmar</span></li>
+      <li><div><b>Spezia</b><span class="s">Barbeiro · citado nas avaliações</span></div><!-- PENDENTE: especialidade do Spezia --></li>
+      <!-- PENDENTE: equipe completa: nomes, fotos e especialidades -->
     </ul>
   </div>
 </section>
 
 <!-- ===================================================================
-     11 · VISITE (kraft)
+     10 · VISITE (kraft)
      =================================================================== -->
 <section class="visite sec bg-muro" id="visite" aria-labelledby="visite-h">
   <svg class="edge edge--drip" data-edge="drip" data-fill="#121011" data-seed="57" aria-hidden="true"></svg>
   <div class="wrap grid">
     <div class="visite__info">
-      <h2 class="ttl" id="visite-h"><span class="ttl__main">A cadeira tá esperando.</span><span class="ttl__sup">11 · Visite</span><span class="ttl__bar" aria-hidden="true"></span></h2>
+      <h2 class="ttl" id="visite-h"><span class="ttl__main">A cadeira tá esperando.</span><span class="ttl__sup">10 · Visite</span><span class="ttl__bar" aria-hidden="true"></span></h2>
       <p class="status" data-status style="margin-top:30px"><span class="status__dot"></span><span class="status__txt">Seg–Sex 9h–20h · Sáb 8h–17h</span></p>
       <address class="addr">R. Bernardo Dornbusch, 1611 – sala 02<br>Vila Baependi, Jaraguá do Sul – SC<small>89256-501</small></address>
       <ul class="hours" aria-label="Horário de funcionamento">
@@ -1557,7 +1612,7 @@ html{background:var(--parede)}
         <a class="btn btn--paper" data-roll href="https://www.google.com/maps/place/Piolho+Barber+Shop+-+Barbearia/@-26.4808207,-49.0630857,15z/data=!4m6!3m5!1s0x94de9504d239520b:0x679d390ce9ebe81c!8m2!3d-26.4808207!4d-49.0630857!16s%2Fg%2F11gsbbc0hs" target="_blank" rel="noopener" style="--r:1deg">Abrir no Google Maps</a>
       </div>
       <p class="a11y"><b>Acessibilidade</b>Entrada, banheiro, assento e estacionamento acessíveis para cadeira de rodas.</p>
-      <p class="app-line">Prefere app? A agenda também está no App Barber, para iOS e Android. <span class="tbc">link do perfil a confirmar</span></p>
+      <p class="app-line">Prefere app? A agenda também está no App Barber, para iOS e Android. <!-- PENDENTE: link do perfil no App Barber --></p>
     </div>
     <figure class="print visite__map">
       <span class="tape tape--tl" aria-hidden="true"></span><span class="tape tape--br" aria-hidden="true"></span>
@@ -1572,7 +1627,7 @@ html{background:var(--parede)}
 </section>
 
 <!-- ===================================================================
-     12 · CTA FINAL (asfalto)
+     11 · CTA FINAL (asfalto)
      =================================================================== -->
 <section class="final bg-asfalto" id="agende" aria-labelledby="final-h">
   <svg class="edge edge--torn" data-edge="torn" data-fill="#121011" data-seed="66" aria-hidden="true"></svg>
@@ -2083,17 +2138,35 @@ document.addEventListener('DOMContentLoaded', () => {
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadMap(); o.disconnect(); } }, {rootMargin: '400px 0px'}).observe(mapBox);
   mapBox.querySelector('.map-ph button').addEventListener('click', loadMap);
 
-  /* Grade hexagonal (LED do teto) */
+  /* A Casa · tour em vídeo: fonte por tela, carrega perto, toca só com ≥50% visível, pausa fora.
+     Reduced motion / economia de dados: sem autoplay, capa + botão de play. */
   (function () {
-    const svg = $('.hex'); if (!svg) return;
-    const R = 58, W = 800, H = 1000, ns = 'http://www.w3.org/2000/svg', lines = svg.querySelector('.hex__lines'), glow = svg.querySelector('.hex__glow');
-    const dx = R * 1.5, dy = R * Math.sqrt(3), cells = [];
-    for (let c = -1; c * dx < W + R; c++) for (let r = -1; r * dy < H + dy; r++) {
-      const cx = c * dx, cy = r * dy + (Math.abs(c) % 2 ? dy / 2 : 0); let d = '';
-      for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k; d += (k ? 'L' : 'M') + f1(cx + R * .9 * Math.cos(a)) + ' ' + f1(cy + R * .9 * Math.sin(a)); }
-      cells.push([Math.hypot(cx - W / 2, cy - H / 2), d + 'Z']);
+    const v = $('.tour__video'); if (!v) return;
+    const box = $('.tour__media'), ctr = $('.tour__ctrls'), big = $('.tour__big');
+    const bSound = $('[data-tour="sound"]', ctr), bPlay = $('[data-tour="play"]', ctr);
+    if (!matchMedia('(min-width: 768px)').matches) { v.poster = v.dataset.posterMob; v.src = v.dataset.srcMob; }
+    v.removeAttribute('controls'); v.muted = true; ctr.hidden = false;
+    const autoOK = () => !reduce() && !saveData;
+    let loaded = false, userPaused = false, inView = false;
+    const load = () => { if (loaded) return; loaded = true; v.preload = 'auto'; v.load(); };
+    const play = () => { load(); const p = v.play(); if (p) p.catch(sync); };
+    function sync() {
+      const off = v.paused;
+      bPlay.classList.toggle('is-paused', off); bPlay.lastElementChild.textContent = off ? 'Tocar' : 'Pausar';
+      bSound.classList.toggle('is-on', !v.muted); bSound.lastElementChild.textContent = v.muted ? 'Ativar som' : 'Sem som';
+      big.hidden = !(off && !autoOK());
     }
-    cells.sort((a, b) => a[0] - b[0]).forEach(([, d]) => { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); lines.appendChild(p); glow.appendChild(p.cloneNode()); });
+    ['play', 'pause', 'volumechange'].forEach(t => v.addEventListener(t, sync));
+    new IntersectionObserver(es => { if (es[0].isIntersecting && autoOK()) load(); }, {rootMargin: '100% 0px'}).observe(box);
+    new IntersectionObserver(es => {
+      inView = es[0].intersectionRatio >= .5;
+      if (inView) { if (autoOK() && !userPaused) play(); }
+      else if (!v.paused) v.pause(); /* saiu da tela (com ou sem som): pausa */
+    }, {threshold: [0, .5]}).observe(box);
+    bPlay.addEventListener('click', () => { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
+    bSound.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted && v.paused) { userPaused = false; play(); } sync(); });
+    big.addEventListener('click', () => { userPaused = false; play(); bPlay.focus({preventScroll: true}); });
+    sync();
   })();
 
   /* Serviços: foto flutuante (desktop) · acordeão (mobile) */
@@ -2292,35 +2365,65 @@ document.addEventListener('DOMContentLoaded', () => {
         hx.addEventListener('mousemove', onMove); cleanups.push(() => hx.removeEventListener('mousemove', onMove));
       }
 
-      /* --- 02 MANIFESTO --- */
-      const mt = $('[data-words]');
-      if (hasSplit) {
-        const words = SplitText.create(mt, {type: 'words', wordsClass: 'w'}).words;
-        gsap.fromTo(words, {opacity: .16}, {opacity: 1, stagger: .1, ease: 'none', scrollTrigger: {trigger: mt, start: 'top 80%', end: 'bottom 55%', scrub: true}});
-      }
-      draw($$('.manifesto .spray__svg path'), {duration: 1.1, scrollTrigger: once('.man__close', 'top 88%')});
-      draw(strokes('.man__star'), {scrollTrigger: once('.manifesto')});
-      gsap.from('.man__stk', {scale: .8, rotation: '+=14', autoAlpha: 0, duration: .8, ease: 'expo.out', scrollTrigger: once('.man__stk', 'top 90%')});
-
       /* --- faixa magenta: corre com o scroll --- */
       gsap.fromTo('.band__track', {xPercent: 0}, {xPercent: -28, ease: 'none', scrollTrigger: {trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true}});
 
-      /* --- 03 A CASA: liga a luz (teal) + prints colando --- */
-      const hexPaths = $$('.hex__lines path');
-      if (hasDraw && hexPaths.length) {
-        const img = '.c-main .print__media img';
-        gsap.set(hexPaths, {drawSVG: '0%'}); gsap.set('.hex__glow', {opacity: 0}); gsap.set('.hex', {opacity: 1}); gsap.set(img, {clipPath: 'inset(100% 0% 0% 0%)'});
-        const k = desk ? 1 : 2.4;
-        gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: desk ? {trigger: '.c-main', start: 'top 85%', end: 'center 40%', scrub: .6} : once('.c-main', 'top 75%')})
-          .to(hexPaths, {drawSVG: '100%', stagger: {amount: .42 * k}, duration: .22 * k}, 0)
-          .to('.hex__glow', {opacity: .9, duration: .08 * k})
-          .to(img, {clipPath: 'inset(0% 0% 0% 0%)', duration: .3 * k, ease: desk ? 'none' : 'power3.inOut'})
-          .to('.hex', {opacity: .28, duration: .22 * k}, '<');
-      }
-      $$('.collage .print:not(.c-main), .casa__vid').forEach((el, i) => gsap.from(el, {scale: .86, rotation: '+=8', autoAlpha: 0, duration: .9, ease: 'expo.out', delay: (i % 3) * .08, scrollTrigger: once(el, 'top 88%')}));
-      gsap.from('.casa .stk', {scale: .8, rotation: '-=10', autoAlpha: 0, duration: .8, ease: 'expo.out', scrollTrigger: once('.casa .stk', 'top 90%')});
+      /* --- 02 A CASA · título com máscara + etiqueta colando --- */
+      const casaHead = once('.tour__head', 'top 85%');
+      gsap.from('.casa .ttl__main', {yPercent: 108, duration: 1.1, ease: 'expo.out', scrollTrigger: casaHead});
+      gsap.from(['.casa .ttl__sup', '.casa .ttl__bar'], {autoAlpha: 0, y: 12, duration: .7, stagger: .08, delay: .25, ease: 'expo.out', scrollTrigger: once('.tour__head', 'top 85%')});
+      gsap.from('.tour__head .stk', {scale: .8, rotation: '-=10', autoAlpha: 0, duration: .8, delay: .45, ease: 'expo.out', scrollTrigger: once('.tour__head', 'top 85%')});
 
-      /* --- 04 OBRAS --- */
+      /* print "colando": escala 0.94→1 + rotação que assenta + fita aparecendo */
+      const stick = (el, st, delay = 0) => gsap.timeline({delay, scrollTrigger: st})
+        .from(el, {scale: .94, rotation: '+=6', autoAlpha: 0, duration: .9, ease: 'expo.out'})
+        .from($$('.tape', el), {autoAlpha: 0, scaleX: .3, duration: .45, stagger: .08, ease: 'power2.out'}, .3);
+
+      /* --- A · tour: print colado → tela cheia (desktop, pin ~150vh) --- */
+      const tourEl = $('.tour'), tp = $('.tour__print');
+      if (desk && tourEl) {
+        tourEl.classList.add('tour--pin');
+        const head = $('.tour__head', tourEl);
+        const geo = () => {
+          const W = tourEl.clientWidth, H = tourEl.clientHeight;
+          const top = head.offsetTop + head.offsetHeight + Math.max(28, H * .045);
+          let w = W * .56; const room = H - top - Math.max(28, H * .04);
+          if (w * 9 / 16 + 16 > room) w = Math.max(W * .34, (room - 16) * 16 / 9);
+          return {W, H, top, w, h: w * 9 / 16 + 16};
+        };
+        gsap.set(tp, {xPercent: -50});
+        const grow = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: tourEl, start: 'top top', end: '+=150%', pin: true, scrub: .8, invalidateOnRefresh: true}});
+        grow.fromTo(tp, {width: () => geo().w, height: () => geo().h, top: () => geo().top, padding: 8, rotation: -1.5},
+            {width: () => geo().W, height: () => geo().H, top: 0, padding: 0, rotation: 0, duration: .66, ease: 'power2.inOut'}, 0)
+          .to($$('.tape', tp), {autoAlpha: 0, duration: .16}, .04)
+          .to(head, {autoAlpha: 0, y: -50, duration: .3, ease: 'power1.in'}, .08)
+          .fromTo('.tour__shade', {autoAlpha: 0}, {autoAlpha: 1, duration: .16}, .52)
+          .fromTo('.tour__cap', {autoAlpha: 0, y: 34}, {autoAlpha: 1, y: 0, duration: .18, ease: 'power2.out'}, .6)
+          .to({}, {duration: .22}); /* segura em tela cheia antes de soltar */
+        cleanups.push(() => { tourEl.classList.remove('tour--pin'); gsap.set([tp, $$('.tape', tp), head, '.tour__shade', '.tour__cap'], {clearProps: 'all'}); });
+      } else if (tp) {
+        stick(tp, once(tp, 'top 88%'));
+        gsap.from('.tour__after > *', {autoAlpha: 0, y: 16, duration: .8, stagger: .08, ease: 'expo.out', scrollTrigger: once('.tour__after', 'top 92%')});
+      }
+
+      /* --- B · Ficou na dúvida?: traço vermelho risca a dúvida (400ms) → resposta sobe com máscara 150ms depois --- */
+      gsap.from('.duv__ttl', {yPercent: 30, autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: once('.duv__head', 'top 85%')});
+      gsap.from('.duv__sub', {autoAlpha: 0, y: 12, duration: .7, delay: .15, ease: 'expo.out', scrollTrigger: once('.duv__head', 'top 85%')});
+      $$('.duv__card').forEach((card, i) => {
+        const path = $('.duv__strike path', card), q = $('.duv__q', card), print = $('.duv__print', card);
+        const tl = gsap.timeline({delay: desk ? i * .14 : 0, scrollTrigger: once(card, 'top 78%')});
+        gsap.set(q, {color: '#F4F1EA'});
+        if (hasDraw) { gsap.set(path, {drawSVG: '0%'}); tl.to(path, {drawSVG: '100%', duration: .4, ease: 'power2.inOut'}, 0); }
+        tl.to(q, {color: '#A8A39E', duration: .3}, .25)
+          .from($('.duv__a span', card), {yPercent: 110, duration: .75, ease: 'expo.out'}, .55)
+          .from($('.duv__sup', card), {autoAlpha: 0, y: 12, duration: .6, ease: 'expo.out'}, .7)
+          .from(print, {scale: .94, rotation: '+=6', autoAlpha: 0, duration: .9, ease: 'expo.out'}, .45)
+          .from($$('.tape', print), {autoAlpha: 0, scaleX: .3, duration: .45, ease: 'power2.out'}, .8)
+          .from($('.duv__rev', card), {autoAlpha: 0, y: 12, duration: .6, ease: 'expo.out'}, 1);
+      });
+      gsap.from('.duv__end > *', {autoAlpha: 0, y: 16, duration: .8, stagger: .1, ease: 'expo.out', scrollTrigger: once('.duv__end', 'top 85%')});
+
+      /* --- 03 OBRAS --- */
       const sec = $('.obras'), rail = $('.obras__rail'), track = $('.obras__track'), items = $$('.obra');
       gsap.from('.boom', {scale: .7, autoAlpha: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: once('.obras', 'top 70%')});
       gsap.from('.obras__phrase span', {yPercent: 40, autoAlpha: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: once('.obras', 'top 65%')});
@@ -2343,7 +2446,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       draw(strokes('.obras__end .doodle'), {scrollTrigger: once('.obras__end', desk ? 'left 90%' : 'top 85%')});
 
-      /* --- 05 O ARTISTA --- */
+      /* --- 04 O ARTISTA --- */
       gsap.fromTo('.art__title', {clipPath: 'inset(0% 0% 100% 0%)'}, {clipPath: 'inset(0% 0% -10% 0%)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: once('.art__poster', 'top 75%')});
       gsap.from('.art__photo', {y: 50, autoAlpha: 0, duration: 1.2, ease: 'expo.out', delay: .35, scrollTrigger: once('.art__poster', 'top 75%')});
       gsap.from('.art__burst', {scale: .5, rotation: -60, autoAlpha: 0, duration: 1, ease: 'expo.out', delay: .7, scrollTrigger: once('.art__poster', 'top 75%')});
@@ -2355,10 +2458,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ScrollTrigger.create({trigger: it, start: 'top 72%', onEnter: () => { it.classList.add('is-on'); if (hasDraw) gsap.to(circ, {drawSVG: '100%', duration: .8, ease: 'power2.out'}); }, onLeaveBack: () => it.classList.remove('is-on')});
       });
 
-      /* --- 06 SERVIÇOS: o pôster cola no muro --- */
+      /* --- 05 SERVIÇOS: o pôster cola no muro --- */
       gsap.from('.menu-poster', {y: -40, rotation: -3, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: once('.servicos', 'top 70%')});
 
-      /* --- 07/08/09: lambe-lambes descendo e colando --- */
+      /* --- 06/07/08: lambe-lambes descendo e colando --- */
       $$('.lp__paste').forEach((p, i) => {
         const rot = parseFloat(getComputedStyle(p).getPropertyValue('--r')) || 0;
         gsap.fromTo(p, {clipPath: 'inset(0% 0% 100% 0%)', rotation: 0, y: -18}, {clipPath: 'inset(0% 0% -2% 0%)', rotation: rot, y: 0, duration: desk ? 1.3 : .9, delay: desk ? i * .12 : 0, ease: 'power3.out', scrollTrigger: once(p, 'top 85%')});
@@ -2366,11 +2469,11 @@ document.addEventListener('DOMContentLoaded', () => {
       gsap.from('.sticker', {scale: .6, rotation: '+=20', autoAlpha: 0, duration: .8, ease: 'expo.out', stagger: .15, delay: .6, scrollTrigger: once('.wall3', 'top 70%')});
       draw(strokes('.parte__note'), {scrollTrigger: once('.wall3', 'top 60%')});
 
-      /* --- 10 PROVA --- */
+      /* --- 09 PROVA --- */
       draw(strokes('.prova__num .doodle'), {scrollTrigger: once('.prova__num')});
       gsap.from('.prova__big', {scale: .85, rotation: -4, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: once('.prova__num')});
 
-      /* --- 11 VISITE: o X de spray --- */
+      /* --- 10 VISITE: o X de spray --- */
       draw($$('.map-x path'), {duration: .5, stagger: .25, scrollTrigger: once('.visite__map', 'top 75%')});
       gsap.from('.visite__map', {scale: .9, rotation: '+=6', autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: once('.visite__map', 'top 88%')});
 
