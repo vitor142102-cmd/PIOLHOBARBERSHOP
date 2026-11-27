@@ -630,7 +630,22 @@ html.has-pre body{overflow:hidden}
 .season__txt b{font:900 italic clamp(1.05rem,1.4vw,1.35rem)/1.05 var(--f-poster);text-transform:uppercase}
 .season__txt span{font:700 11px var(--f-text);letter-spacing:.14em;text-transform:uppercase}
 .season:hover{transform:rotate(1deg) translateY(-2px)}
-.svc__list{margin-top:clamp(36px,4vw,56px);border-top:3px solid var(--asfalto)}
+/* categorias em abas (etiquetas de papel) */
+.svc__tabs{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:clamp(28px,3vw,42px)}
+.svc__tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:var(--papel);color:var(--tinta);border:2.5px solid var(--asfalto);font:900 13px/1 var(--f-poster);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transform:rotate(var(--tr,-1deg));transition:background-color var(--t-ui) var(--ease-out),color var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out)}
+.svc__tab:nth-child(even){--tr:.8deg}
+.svc__tab small{font:700 11px/1 var(--f-text);opacity:.55}
+.svc__tab:hover{box-shadow:3px 3px 0 var(--asfalto)}
+.svc__tab[aria-selected="true"]{background:var(--asfalto);color:var(--papel);box-shadow:4px 4px 0 var(--piolho)}
+.svc__tab:focus-visible{outline:3px solid var(--piolho);outline-offset:3px}
+html:not(.js) .svc__tabs{display:none}
+html.js .svc__cat:not(.is-on){display:none}
+.svc__cath{margin:clamp(28px,3vw,40px) 0 0;font:700 12px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--piolho-ink)}
+html.js .svc__cath{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.svc__list{margin-top:clamp(18px,2vw,26px);border-top:3px solid var(--asfalto)}
+.svc__meta b{font:900 16px/1 var(--f-poster);letter-spacing:0;text-transform:none;color:var(--tinta)}
+.svc__meta b small{display:block;margin-bottom:3px;font:700 10px/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
+.svc__plan{font:700 11px/1.2 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--piolho-ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 /* linha: Nº · MINIFOTO · NOME · descrição · tempo/preço · Agendar → */
 .svc{display:grid;grid-template-columns:46px 84px minmax(0,3.5fr) minmax(0,4fr) minmax(156px,2fr) auto;align-items:center;column-gap:clamp(16px,1.8vw,30px);padding:clamp(14px,1.4vw,20px) 0;border-bottom:1.5px dashed rgba(26,23,22,.35);position:relative}
 .svc__n{font-family:var(--f-goth);font-size:30px;line-height:1;color:var(--piolho-ink)}
@@ -641,9 +656,10 @@ html.has-pre body{overflow:hidden}
 .svc__mini img{width:100%;height:100%;object-fit:cover}
 .svc__ico{display:grid;place-items:center;width:100%;height:100%;background-color:#2A2627;
   background-image:linear-gradient(rgba(244,241,234,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,.06) 1px,transparent 1px),var(--wall);background-size:16px 12px,16px 12px,300px 300px}
-.svc__ico svg{width:62%;fill:none;stroke:var(--papel);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.svc__ico svg{width:56%;max-height:62%;fill:none;stroke:var(--papel);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.svc__ico svg *{vector-effect:non-scaling-stroke}
 .svc:hover .svc__mini,.svc:focus-within .svc__mini{transform:rotate(0deg)}
-.svc__name{position:relative;justify-self:start;font:900 clamp(1.6rem,2.6vw,2.7rem)/.95 var(--f-poster);text-transform:uppercase;letter-spacing:-.025em}
+.svc__name{position:relative;justify-self:start;max-width:100%;font:900 clamp(1.3rem,2vw,2.3rem)/.98 var(--f-poster);text-transform:uppercase;letter-spacing:-.025em}
 .svc__circle{position:absolute;left:-14%;top:-34%;width:128%;height:168%;overflow:visible;pointer-events:none}
 .svc__circle path{fill:none;stroke:var(--magenta);stroke-width:4;stroke-linecap:round;stroke-dasharray:2400;stroke-dashoffset:2400;transition:stroke-dashoffset .7s var(--ease-out);filter:url(#wobble)}
 .svc:hover .svc__circle path,.svc:focus-within .svc__circle path{stroke-dashoffset:0}
@@ -678,6 +694,9 @@ html.has-pre body{overflow:hidden}
   .season{position:relative;right:auto;top:auto;margin-top:28px}
   .svc{grid-template-columns:64px minmax(0,1fr) 44px;column-gap:16px;row-gap:0;padding:14px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .svc__n{display:none}
+  .svc__tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-8px;padding:6px 8px 12px;scrollbar-width:none}
+  .svc__tabs::-webkit-scrollbar{display:none}
+  .svc__tab{flex:none}
   .svc__mini{width:64px;grid-column:1;grid-row:1}
   .svc__name{grid-column:2;grid-row:1;font-size:clamp(1.3rem,5.2vw,2rem)}
   .svc__toggle{display:inline-flex;grid-column:3;grid-row:1;width:44px;height:44px;align-items:center;justify-content:center;border:2.5px solid var(--asfalto);border-radius:50%;font:900 20px/1 var(--f-poster);transition:transform var(--t-ui) var(--ease-out)}
@@ -1598,91 +1617,249 @@ html{background:var(--parede)}
           <h2 class="ttl" id="servicos-h"><span class="ttl__main">O cardápio</span><span class="ttl__sup">06 · Serviços</span><span class="ttl__bar" aria-hidden="true"></span></h2>
           <p class="body">Do degradê no zero ao cabelo que vira assunto. Escolha o serviço, toque em agendar e a gente confirma o horário no WhatsApp.</p>
         </div>
-        <ol class="svc__list">
-          <li class="svc">
-            <span class="svc__n" aria-hidden="true">01</span>
-            <span class="svc__mini"><img src="assets/img/servico-corte-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Mullet texturizado com degradê na lateral, visto de perfil."></span>
-            <h3 class="svc__name"><span>Corte</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
-            <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-1"><span class="sr-only">Detalhes: Corte</span><span aria-hidden="true">+</span></button>
-            <div class="svc__body" id="svc-p-1"><div class="svc__in">
+        <!-- Serviços e valores do App Barber (lista enviada pela casa). Penteado saiu: não está no App Barber. -->
+        <div class="svc__tabs" role="tablist" aria-label="Categorias de serviço"><button class="svc__tab" type="button" role="tab" id="svc-t-cabelo" aria-controls="svc-c-cabelo" aria-selected="true">Cabelo <small>3</small></button><button class="svc__tab" type="button" role="tab" id="svc-t-barba" aria-controls="svc-c-barba" aria-selected="false" tabindex="-1">Barba <small>2</small></button><button class="svc__tab" type="button" role="tab" id="svc-t-combos" aria-controls="svc-c-combos" aria-selected="false" tabindex="-1">Combos <small>4</small></button><button class="svc__tab" type="button" role="tab" id="svc-t-cor" aria-controls="svc-c-cor" aria-selected="false" tabindex="-1">Cor &amp; Hair Art <small>6</small></button><button class="svc__tab" type="button" role="tab" id="svc-t-cuidados" aria-controls="svc-c-cuidados" aria-selected="false" tabindex="-1">Cuidados <small>4</small></button></div>
+        <div class="svc__cats">
+        <section class="svc__cat is-on" id="svc-c-cabelo" role="tabpanel" aria-labelledby="svc-t-cabelo">
+          <h3 class="svc__cath">Cabelo</h3>
+          <ol class="svc__list">
+            <li class="svc">
+              <span class="svc__n" aria-hidden="true">01</span>
+              <span class="svc__mini"><img src="assets/img/servico-corte-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Mullet texturizado com degradê na lateral, visto de perfil."></span>
+              <h4 class="svc__name"><span>Corte</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-1"><span class="sr-only">Detalhes: Corte</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-1"><div class="svc__in">
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-corte-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
-              <p class="svc__desc">Máquina, tesoura e navalha no formato do seu rosto. Do degradê ao mullet.</p>
-              <p class="svc__meta"><span class="tbc" data-tempo="corte">Tempo a confirmar</span><span class="tbc" data-preco="corte">Preço a confirmar</span></p>
-              <a class="svc__go" data-book data-svc="Corte" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte." target="_blank" rel="noopener" aria-label="Agendar Corte"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
-            </div></div>
-          </li>
-          <li class="svc">
-            <span class="svc__n" aria-hidden="true">02</span>
-            <span class="svc__mini"><img src="assets/img/servico-barba-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Barbeiro da Piolho fazendo a barba de um cliente."></span>
-            <h3 class="svc__name"><span>Barba</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
-            <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-2"><span class="sr-only">Detalhes: Barba</span><span aria-hidden="true">+</span></button>
-            <div class="svc__body" id="svc-p-2"><div class="svc__in">
+                <p class="svc__desc">Máquina, tesoura e navalha no formato do seu rosto. A sobrancelha é cortesia da casa.</p>
+                <p class="svc__meta"><b>R$ 60</b><span>60 min</span><a class="svc__plan" href="#planos">Tem plano mensal</a></p>
+                <a class="svc__go" data-book data-svc="Corte" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte." target="_blank" rel="noopener" aria-label="Agendar Corte"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">02</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M28 6l14 14-12 12-14-14z"/><path d="M16 18l-6 6c-4 4-3 14 4 14 4 0 6-2 7-5l9-9"/></svg></span></span>
+              <h4 class="svc__name"><span>Corte + pigmentação</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-2"><span class="sr-only">Detalhes: Corte + pigmentação</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-2"><div class="svc__in">
+                <p class="svc__desc">Corte com pigmentação pra preencher falhas e realçar o desenho.</p>
+                <p class="svc__meta"><b>R$ 110</b><span>90 min</span></p>
+                <a class="svc__go" data-book data-svc="Corte + pigmentação" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte%20%2B%20pigmenta%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Agendar Corte + pigmentação"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">03</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="6 28 88 50" aria-hidden="true" focusable="false"><path d="M12 34 H88 Q90 34 90 38 V46 H10 V38 Q10 34 12 34 Z"/><path d="M18 46 V72 M27 46 V72 M36 46 V72 M45 46 V72 M54 46 V72 M63 46 V72 M72 46 V72 M81 46 V72"/></svg></span></span>
+              <h4 class="svc__name"><span>Prótese capilar</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-3"><span class="sr-only">Detalhes: Prótese capilar</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-3"><div class="svc__in">
+                <p class="svc__desc">Solução natural para calvície e falhas, com avaliação reservada. <a class="svc__more" href="#capilar">Saiba mais ↓</a></p>
+                <p class="svc__meta"><b>Sob avaliação</b></p>
+                <a class="svc__go" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20reservada%20de%20pr%C3%B3tese%20capilar." target="_blank" rel="noopener" aria-label="Agendar avaliação de Prótese capilar no WhatsApp"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar avaliação</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+          </ol>
+        </section>
+        <section class="svc__cat" id="svc-c-barba" role="tabpanel" aria-labelledby="svc-t-barba">
+          <h3 class="svc__cath">Barba</h3>
+          <ol class="svc__list">
+            <li class="svc">
+              <span class="svc__n" aria-hidden="true">01</span>
+              <span class="svc__mini"><img src="assets/img/servico-barba-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Barbeiro da Piolho fazendo a barba de um cliente."></span>
+              <h4 class="svc__name"><span>Barba</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-4"><span class="sr-only">Detalhes: Barba</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-4"><div class="svc__in">
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-barba-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
-              <p class="svc__desc">Desenho, alinhamento e acabamento. A barba no mesmo nível do corte.</p>
-              <p class="svc__meta"><span class="tbc" data-tempo="barba">Tempo a confirmar</span><span class="tbc" data-preco="barba">Preço a confirmar</span></p>
-              <a class="svc__go" data-book data-svc="Barba" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Barba." target="_blank" rel="noopener" aria-label="Agendar Barba"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
-            </div></div>
-          </li>
-          <li class="svc">
-            <span class="svc__n" aria-hidden="true">03</span>
-            <span class="svc__mini"><img src="assets/img/servico-corte-barba-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Cliente de óculos esportivos com crop e degradê, cavanhaque e bigode desenhados."></span>
-            <h3 class="svc__name"><span>Corte + Barba</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
-            <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-3"><span class="sr-only">Detalhes: Corte + Barba</span><span aria-hidden="true">+</span></button>
-            <div class="svc__body" id="svc-p-3"><div class="svc__in">
+                <p class="svc__desc">Desenho, alinhamento e acabamento. A barba no mesmo nível do corte.</p>
+                <p class="svc__meta"><b>R$ 55</b><span>30 min</span><a class="svc__plan" href="#planos">Tem plano mensal</a></p>
+                <a class="svc__go" data-book data-svc="Barba" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Barba." target="_blank" rel="noopener" aria-label="Agendar Barba"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">02</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 28h22l14-14-5-5-14 14H6z"/><path d="M28 28l2 12h-8l-2-12"/></svg></span></span>
+              <h4 class="svc__name"><span>Barba + pigmentação</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-5"><span class="sr-only">Detalhes: Barba + pigmentação</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-5"><div class="svc__in">
+                <p class="svc__desc">Barba desenhada com pigmentação pra preencher falhas e marcar o contorno.</p>
+                <p class="svc__meta"><b>R$ 100</b><span>60 min</span></p>
+                <a class="svc__go" data-book data-svc="Barba + pigmentação" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Barba%20%2B%20pigmenta%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Agendar Barba + pigmentação"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+          </ol>
+        </section>
+        <section class="svc__cat" id="svc-c-combos" role="tabpanel" aria-labelledby="svc-t-combos">
+          <h3 class="svc__cath">Combos</h3>
+          <ol class="svc__list">
+            <li class="svc">
+              <span class="svc__n" aria-hidden="true">01</span>
+              <span class="svc__mini"><img src="assets/img/servico-corte-barba-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Cliente de óculos esportivos com crop e degradê, cavanhaque e bigode desenhados."></span>
+              <h4 class="svc__name"><span>Corte + Barba</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-6"><span class="sr-only">Detalhes: Corte + Barba</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-6"><div class="svc__in">
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-corte-barba-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
-              <p class="svc__desc">O combo pra sair pronto: cabelo e barba conversando entre si.</p>
-              <p class="svc__meta"><span class="tbc" data-tempo="corte-barba">Tempo a confirmar</span><span class="tbc" data-preco="corte-barba">Preço a confirmar</span></p>
-              <a class="svc__go" data-book data-svc="Corte + Barba" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte%20%2B%20Barba." target="_blank" rel="noopener" aria-label="Agendar Corte + Barba"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
-            </div></div>
-          </li>
-          <li class="svc">
-            <span class="svc__n" aria-hidden="true">04</span>
-            <span class="svc__mini"><img src="assets/img/servico-nevou-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Corte curto platinado em branco gelo."></span>
-            <h3 class="svc__name"><span>Nevou</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
-            <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-4"><span class="sr-only">Detalhes: Nevou</span><span aria-hidden="true">+</span></button>
-            <div class="svc__body" id="svc-p-4"><div class="svc__in">
-              <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-nevou-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
-              <p class="svc__desc">Platinado branco gelo. O clássico de fim de ano, com cuidado com o fio.</p>
-              <p class="svc__meta"><span class="tbc" data-tempo="nevou">Tempo a confirmar</span><span class="tbc" data-preco="nevou">Preço a confirmar</span></p>
-              <a class="svc__go" data-book data-svc="Nevou" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Nevou." target="_blank" rel="noopener" aria-label="Agendar Nevou"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
-            </div></div>
-          </li>
-          <li class="svc">
-            <span class="svc__n" aria-hidden="true">05</span>
-            <span class="svc__mini"><img src="assets/img/servico-crazy-color-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Hair Art com listras de tigre em vermelho, amarelo e preto."></span>
-            <h3 class="svc__name"><span>Crazy Color / Hair Art</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
-            <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-5"><span class="sr-only">Detalhes: Crazy Color / Hair Art</span><span aria-hidden="true">+</span></button>
-            <div class="svc__body" id="svc-p-5"><div class="svc__in">
+                <p class="svc__desc">O combo pra sair pronto: cabelo e barba conversando entre si.</p>
+                <p class="svc__meta"><b>R$ 110</b><span>90 min</span><a class="svc__plan" href="#planos">Tem plano mensal</a></p>
+                <a class="svc__go" data-book data-svc="Corte + Barba" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte%20%2B%20Barba." target="_blank" rel="noopener" aria-label="Agendar Corte + Barba"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">02</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M28 6l14 14-12 12-14-14z"/><path d="M16 18l-6 6c-4 4-3 14 4 14 4 0 6-2 7-5l9-9"/></svg></span></span>
+              <h4 class="svc__name"><span>Combo + pigmentação no cabelo</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-7"><span class="sr-only">Detalhes: Combo + pigmentação no cabelo</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-7"><div class="svc__in">
+                <p class="svc__desc">Corte e barba com pigmentação no cabelo.</p>
+                <p class="svc__meta"><b>R$ 160</b><span>120 min</span></p>
+                <a class="svc__go" data-book data-svc="Combo + pigmentação no cabelo" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Combo%20%2B%20pigmenta%C3%A7%C3%A3o%20no%20cabelo." target="_blank" rel="noopener" aria-label="Agendar Combo + pigmentação no cabelo"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">03</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 28h22l14-14-5-5-14 14H6z"/><path d="M28 28l2 12h-8l-2-12"/></svg></span></span>
+              <h4 class="svc__name"><span>Combo + pigmentação na barba</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-8"><span class="sr-only">Detalhes: Combo + pigmentação na barba</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-8"><div class="svc__in">
+                <p class="svc__desc">Corte e barba com pigmentação na barba.</p>
+                <p class="svc__meta"><b>Valor sob consulta</b><span>120 min</span></p>
+                <a class="svc__go" data-book data-svc="Combo + pigmentação na barba" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Combo%20%2B%20pigmenta%C3%A7%C3%A3o%20na%20barba." target="_blank" rel="noopener" aria-label="Agendar Combo + pigmentação na barba"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">04</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="14" cy="35" r="6"/><circle cx="34" cy="35" r="6"/><path d="M18.5 31 37 7M29.5 31 11 7"/></svg></span></span>
+              <h4 class="svc__name"><span>Combo + pigmentação completa</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-9"><span class="sr-only">Detalhes: Combo + pigmentação completa</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-9"><div class="svc__in">
+                <p class="svc__desc">Corte e barba com pigmentação no cabelo e na barba.</p>
+                <p class="svc__meta"><b>R$ 190</b><span>120 min</span></p>
+                <a class="svc__go" data-book data-svc="Combo + pigmentação completa" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Combo%20%2B%20pigmenta%C3%A7%C3%A3o%20completa." target="_blank" rel="noopener" aria-label="Agendar Combo + pigmentação completa"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+          </ol>
+        </section>
+        <section class="svc__cat" id="svc-c-cor" role="tabpanel" aria-labelledby="svc-t-cor">
+          <h3 class="svc__cath">Cor &amp; Hair Art</h3>
+          <ol class="svc__list">
+            <li class="svc">
+              <span class="svc__n" aria-hidden="true">01</span>
+              <span class="svc__mini"><img src="assets/img/servico-crazy-color-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Hair Art com listras de tigre em vermelho, amarelo e preto."></span>
+              <h4 class="svc__name"><span>Hair Art · corte artístico</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-10"><span class="sr-only">Detalhes: Hair Art · corte artístico</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-10"><div class="svc__in">
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-crazy-color-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
-              <p class="svc__desc">Cor autoral, desenho e pintura na cabeça. A gente cria junto com você.</p>
-              <p class="svc__meta"><span>Sob avaliação</span><span class="tbc" data-tempo="crazy-color">Tempo a confirmar</span><span class="tbc" data-preco="crazy-color">Preço a confirmar</span></p>
-              <a class="svc__go" data-book data-svc="Crazy Color / Hair Art" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Crazy%20Color%20%2F%20Hair%20Art." target="_blank" rel="noopener" aria-label="Agendar Crazy Color / Hair Art"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
-            </div></div>
-          </li>
-          <li class="svc">
-            <span class="svc__n" aria-hidden="true">06</span>
-            <span class="svc__mini"><img src="assets/img/servico-penteado-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Mullet preto finalizado com textura, visto de trás."></span>
-            <h3 class="svc__name"><span>Penteado &amp; finalização</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
-            <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-6"><span class="sr-only">Detalhes: Penteado &amp; finalização</span><span aria-hidden="true">+</span></button>
-            <div class="svc__body" id="svc-p-6"><div class="svc__in">
-              <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-penteado-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
-              <p class="svc__desc">Textura e movimento pra ocasião.</p><!-- PENDENTE: quem atende o penteado e como funciona -->
-              <p class="svc__meta"><span class="tbc" data-tempo="penteado">Tempo a confirmar</span><span class="tbc" data-preco="penteado">Preço a confirmar</span></p>
-              <a class="svc__go" data-book data-svc="Penteado &amp; finalização" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Penteado%20%26%20finaliza%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Agendar Penteado &amp; finalização"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
-            </div></div>
-          </li>
-          <li class="svc" data-nophoto>
-            <span class="svc__n" aria-hidden="true">07</span>
-            <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="6 28 88 50" aria-hidden="true" focusable="false"><path d="M12 34 H88 Q90 34 90 38 V46 H10 V38 Q10 34 12 34 Z"/><path d="M18 46 V72 M27 46 V72 M36 46 V72 M45 46 V72 M54 46 V72 M63 46 V72 M72 46 V72 M81 46 V72"/></svg></span></span><!-- sem foto da prótese: miniatura de ícone (nunca antes/depois aqui) -->
-            <h3 class="svc__name"><span>Prótese capilar</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h3>
-            <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-7"><span class="sr-only">Detalhes: Prótese capilar</span><span aria-hidden="true">+</span></button>
-            <div class="svc__body" id="svc-p-7"><div class="svc__in">
-              <p class="svc__desc">Solução natural para calvície e falhas, com avaliação reservada. <a class="svc__more" href="#capilar">Saiba mais ↓</a></p>
-              <p class="svc__meta"><span>Sob avaliação</span><span class="tbc" data-tempo="capilar">Tempo a confirmar</span><span class="tbc" data-preco="capilar">Preço a confirmar</span></p>
-              <a class="svc__go" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20reservada%20de%20pr%C3%B3tese%20capilar." target="_blank" rel="noopener" aria-label="Agendar Prótese capilar no WhatsApp"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
-            </div></div>
-          </li>
-        </ol>
+                <p class="svc__desc">Desenho, cor e pintura na cabeça. Manda a referência antes de agendar.</p>
+                <p class="svc__meta"><b><small>a partir de</small> R$ 300</b><span>210 min</span></p>
+                <a class="svc__go" data-book data-svc="Hair Art · corte artístico" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Hair%20Art%20(corte%20art%C3%ADstico).%20Vou%20mandar%20a%20refer%C3%AAncia." target="_blank" rel="noopener" aria-label="Agendar Hair Art · corte artístico"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc">
+              <span class="svc__n" aria-hidden="true">02</span>
+              <span class="svc__mini"><img src="assets/img/servico-nevou-320.webp" width="320" height="400" loading="lazy" decoding="async" alt="Corte curto platinado em branco gelo."></span>
+              <h4 class="svc__name"><span>Nevou · platinado</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-11"><span class="sr-only">Detalhes: Nevou · platinado</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-11"><div class="svc__in">
+              <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-nevou-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
+                <p class="svc__desc">Platinado branco gelo. O clássico de fim de ano, com cuidado com o fio.</p>
+                <p class="svc__meta"><b>R$ 250</b><span>240 min</span></p>
+                <a class="svc__go" data-book data-svc="Nevou · platinado" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Nevou%20%C2%B7%20platinado." target="_blank" rel="noopener" aria-label="Agendar Nevou · platinado"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">03</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M28 6l14 14-12 12-14-14z"/><path d="M16 18l-6 6c-4 4-3 14 4 14 4 0 6-2 7-5l9-9"/></svg></span></span>
+              <h4 class="svc__name"><span>Luzes + corte</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-12"><span class="sr-only">Detalhes: Luzes + corte</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-12"><div class="svc__in">
+                <p class="svc__desc">Luzes no cabelo com o corte junto.</p>
+                <p class="svc__meta"><b>R$ 220</b><span>150 min</span></p>
+                <a class="svc__go" data-book data-svc="Luzes + corte" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Luzes%20%2B%20corte." target="_blank" rel="noopener" aria-label="Agendar Luzes + corte"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">04</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="17" width="16" height="25" rx="3"/><path d="M19 17v-5h8v5M23 12V8M33 9l5-2M33 13h6M33 17l5 2"/></svg></span></span>
+              <h4 class="svc__name"><span>Pintura + corte</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-13"><span class="sr-only">Detalhes: Pintura + corte</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-13"><div class="svc__in">
+                <p class="svc__desc">Cor no cabelo com o corte junto. Conta a cor que você quer na mensagem.</p>
+                <p class="svc__meta"><b>R$ 120</b><span>60 min</span></p>
+                <a class="svc__go" data-book data-svc="Pintura + corte" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Pintura%20%2B%20corte." target="_blank" rel="noopener" aria-label="Agendar Pintura + corte"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">05</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="17" width="16" height="25" rx="3"/><path d="M19 17v-5h8v5M23 12V8M33 9l5-2M33 13h6M33 17l5 2"/></svg></span></span>
+              <h4 class="svc__name"><span>Pintura</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-14"><span class="sr-only">Detalhes: Pintura</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-14"><div class="svc__in">
+                <p class="svc__desc">Só a cor. Conta a cor que você quer na mensagem.</p>
+                <p class="svc__meta"><b>R$ 80</b><span>60 min</span></p>
+                <a class="svc__go" data-book data-svc="Pintura" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Pintura." target="_blank" rel="noopener" aria-label="Agendar Pintura"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">06</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M28 6l14 14-12 12-14-14z"/><path d="M16 18l-6 6c-4 4-3 14 4 14 4 0 6-2 7-5l9-9"/></svg></span></span>
+              <h4 class="svc__name"><span>Pigmentação no cabelo</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-15"><span class="sr-only">Detalhes: Pigmentação no cabelo</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-15"><div class="svc__in">
+                <p class="svc__desc">Pigmentação pra preencher falhas e realçar o corte.</p>
+                <p class="svc__meta"><b>R$ 30</b><span>30 min</span></p>
+                <a class="svc__go" data-book data-svc="Pigmentação no cabelo" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Pigmenta%C3%A7%C3%A3o%20no%20cabelo." target="_blank" rel="noopener" aria-label="Agendar Pigmentação no cabelo"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+          </ol>
+        </section>
+        <section class="svc__cat" id="svc-c-cuidados" role="tabpanel" aria-labelledby="svc-t-cuidados">
+          <h3 class="svc__cath">Cuidados</h3>
+          <ol class="svc__list">
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">01</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6c6 9 12 15 12 22a12 12 0 0 1-24 0c0-7 6-13 12-22z"/><path d="M18 30a6 6 0 0 0 6 6"/></svg></span></span>
+              <h4 class="svc__name"><span>Hidratação no cabelo</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-16"><span class="sr-only">Detalhes: Hidratação no cabelo</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-16"><div class="svc__in">
+                <p class="svc__desc">Tratamento de hidratação para o cabelo.</p>
+                <p class="svc__meta"><b>R$ 20</b><span>30 min</span></p>
+                <a class="svc__go" data-book data-svc="Hidratação no cabelo" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Hidrata%C3%A7%C3%A3o%20no%20cabelo." target="_blank" rel="noopener" aria-label="Agendar Hidratação no cabelo"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">02</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6c6 9 12 15 12 22a12 12 0 0 1-24 0c0-7 6-13 12-22z"/><path d="M18 30a6 6 0 0 0 6 6"/></svg></span></span>
+              <h4 class="svc__name"><span>Hidratação na barba</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-17"><span class="sr-only">Detalhes: Hidratação na barba</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-17"><div class="svc__in">
+                <p class="svc__desc">Tratamento de hidratação para a barba.</p>
+                <p class="svc__meta"><b>R$ 20</b><span>30 min</span></p>
+                <a class="svc__go" data-book data-svc="Hidratação na barba" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Hidrata%C3%A7%C3%A3o%20na%20barba." target="_blank" rel="noopener" aria-label="Agendar Hidratação na barba"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">03</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 21h28v15a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M7 21h34M17 15c0-4 3-6 7-6s7 2 7 6"/></svg></span></span>
+              <h4 class="svc__name"><span>Depilação de nariz</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-18"><span class="sr-only">Detalhes: Depilação de nariz</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-18"><div class="svc__in">
+                <p class="svc__desc">Depilação com cera.</p>
+                <p class="svc__meta"><b>R$ 25</b><span>30 min</span></p>
+                <a class="svc__go" data-book data-svc="Depilação de nariz" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Depila%C3%A7%C3%A3o%20de%20nariz." target="_blank" rel="noopener" aria-label="Agendar Depilação de nariz"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+            <li class="svc" data-nophoto>
+              <span class="svc__n" aria-hidden="true">04</span>
+              <span class="svc__mini svc__mini--ico" aria-hidden="true"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 21h28v15a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M7 21h34M17 15c0-4 3-6 7-6s7 2 7 6"/></svg></span></span>
+              <h4 class="svc__name"><span>Depilação de orelha</span><svg class="svc__circle" data-circle viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"></svg></h4>
+              <button class="svc__toggle" type="button" aria-expanded="false" aria-controls="svc-p-19"><span class="sr-only">Detalhes: Depilação de orelha</span><span aria-hidden="true">+</span></button>
+              <div class="svc__body" id="svc-p-19"><div class="svc__in">
+                <p class="svc__desc">Depilação com cera.</p>
+                <p class="svc__meta"><b>R$ 25</b><span>30 min</span></p>
+                <a class="svc__go" data-book data-svc="Depilação de orelha" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Depila%C3%A7%C3%A3o%20de%20orelha." target="_blank" rel="noopener" aria-label="Agendar Depilação de orelha"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              </div></div>
+            </li>
+          </ol>
+        </section>
+        </div>
         <a class="svc-bridge" href="#planos"><span class="svc-bridge__txt">Corta todo mês? No plano sai mais em conta<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 5, 140 14, 297 6"/></svg></span><span class="svc-bridge__arr" aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -1725,19 +1902,19 @@ html{background:var(--parede)}
         </div>
         <div class="plan__info">
           <h3 class="sr-only" id="plan-mensal-h">Plano mensal</h3>
-          <ul class="plan__inc"><li>Cortes ilimitados no mês</li><li>Vantagens exclusivas de membro</li></ul>
-          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20plano%20mensal." target="_blank" rel="noopener">Quero ser membro</a>
+          <ul class="plan__inc"><li>Para Corte, Barba ou Corte + Barba</li><li>Vantagens exclusivas de membro</li></ul>
+          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20dos%20planos%20mensais." target="_blank" rel="noopener">Quero ser membro</a>
         </div>
       </article>
       <article class="plan" data-pend aria-labelledby="plan-corte-h">
         <div class="plan__slot">
           
           <div class="mcard-wrap">
-            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Corte ilimitado">
+            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Plano Corte">
               <span class="mcard__logo"></span>
               <span class="mcard__member">Membro</span>
               <span class="mcard__stripe"></span>
-              <span class="mcard__name">Corte ilimitado</span>
+              <span class="mcard__name">Plano Corte</span>
               <span class="mcard__no">Nº 0001</span>
               <span class="mcard__glare"></span>
             </div>
@@ -1745,21 +1922,43 @@ html{background:var(--parede)}
           <span class="plan__pocket" aria-hidden="true"></span>
         </div>
         <div class="plan__info">
-          <h3 class="sr-only" id="plan-corte-h">Corte ilimitado</h3>
-          <ul class="plan__inc"><li>Cortes ilimitados no mês</li><li>Vantagens exclusivas de membro</li></ul>
+          <h3 class="sr-only" id="plan-corte-h">Plano Corte</h3>
+          <ul class="plan__inc"><li>Corte no plano mensal</li><li>Vantagens exclusivas de membro</li></ul>
           <p class="plan__price"><span class="tbc" data-preco="plano-corte" data-suffix="/mês">R$ XX/mês · a confirmar</span></p>
-          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20plano%20Corte%20ilimitado." target="_blank" rel="noopener">Quero ser membro</a>
+          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20Plano%20Corte." target="_blank" rel="noopener">Quero ser membro</a>
+        </div>
+      </article>
+      <article class="plan" data-pend aria-labelledby="plan-barba-h">
+        <div class="plan__slot">
+          
+          <div class="mcard-wrap">
+            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Plano Barba">
+              <span class="mcard__logo"></span>
+              <span class="mcard__member">Membro</span>
+              <span class="mcard__stripe"></span>
+              <span class="mcard__name">Plano Barba</span>
+              <span class="mcard__no">Nº 0001</span>
+              <span class="mcard__glare"></span>
+            </div>
+          </div>
+          <span class="plan__pocket" aria-hidden="true"></span>
+        </div>
+        <div class="plan__info">
+          <h3 class="sr-only" id="plan-barba-h">Plano Barba</h3>
+          <ul class="plan__inc"><li>Barba no plano mensal</li><li>Vantagens exclusivas de membro</li></ul>
+          <p class="plan__price"><span class="tbc" data-preco="plano-barba" data-suffix="/mês">R$ XX/mês · a confirmar</span></p>
+          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20Plano%20Barba." target="_blank" rel="noopener">Quero ser membro</a>
         </div>
       </article>
       <article class="plan plan--top" data-pend aria-labelledby="plan-corte-barba-h">
         <div class="plan__slot">
           <span class="plan__tag">O mais escolhido</span><!-- PENDENTE: qual plano é o mais escolhido -->
           <div class="mcard-wrap">
-            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Corte + Barba ilimitado">
+            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Plano Corte + Barba">
               <span class="mcard__logo"></span>
               <span class="mcard__member">Membro</span>
               <span class="mcard__stripe"></span>
-              <span class="mcard__name">Corte + Barba ilimitado</span>
+              <span class="mcard__name">Plano Corte + Barba</span>
               <span class="mcard__no">Nº 0001</span>
               <span class="mcard__glare"></span>
             </div>
@@ -1767,10 +1966,10 @@ html{background:var(--parede)}
           <span class="plan__pocket" aria-hidden="true"></span>
         </div>
         <div class="plan__info">
-          <h3 class="sr-only" id="plan-corte-barba-h">Corte + Barba ilimitado</h3>
-          <ul class="plan__inc"><li>Cortes ilimitados no mês</li><li>Barba ilimitada no mês</li><li>Vantagens exclusivas de membro</li></ul>
+          <h3 class="sr-only" id="plan-corte-barba-h">Plano Corte + Barba</h3>
+          <ul class="plan__inc"><li>Corte e barba no plano mensal</li><li>Vantagens exclusivas de membro</li></ul>
           <p class="plan__price"><span class="tbc" data-preco="plano-corte-barba" data-suffix="/mês">R$ XX/mês · a confirmar</span></p>
-          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20plano%20Corte%20%2B%20Barba%20ilimitado." target="_blank" rel="noopener">Quero ser membro</a>
+          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20Plano%20Corte%20%2B%20Barba." target="_blank" rel="noopener">Quero ser membro</a>
         </div>
       </article>
     </div>
@@ -2444,12 +2643,12 @@ document.addEventListener('DOMContentLoaded', () => {
     sync();
   })();
 
-  /* PREÇOS E TEMPOS — preencha quando a casa confirmar (null = pendente).
+  /* PREÇOS DOS PLANOS — preencha quando a casa confirmar (null = pendente). Os serviços avulsos já vêm do App Barber, no HTML do cardápio.
      Valor em reais (ex.: 45) e tempo em minutos (ex.: 40). Preenchido, o selo amarelo some e o valor aparece
      no cardápio, nos cartões de membro e na calculadora de economia. */
-  const PRECOS = {corte: null, barba: null, 'corte-barba': null, nevou: null, 'crazy-color': null, penteado: null, capilar: null,
-    'plano-corte': null, 'plano-corte-barba': null};
-  const TEMPOS = {corte: null, barba: null, 'corte-barba': null, nevou: null, 'crazy-color': null, penteado: null, capilar: null};
+  const PRECOS = {corte: 60, barba: 55, 'corte-barba': 110, /* avulsos, do App Barber */
+    'plano-corte': null, 'plano-barba': null, 'plano-corte-barba': null}; /* planos: pendentes */
+  const TEMPOS = {};
   const isNum = v => typeof v === 'number' && isFinite(v);
   const brl = v => 'R$ ' + (Number.isInteger(v) ? v : v.toFixed(2).replace('.', ','));
   $$('[data-preco]').forEach(el => { const v = PRECOS[el.dataset.preco]; if (!isNum(v)) return;
@@ -2491,6 +2690,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (o) loadBig(bigOf(row));
     setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 600);
   }));
+
+  /* Serviços por categoria (abas). Sem JS, todas as categorias aparecem em sequência. */
+  const svcTabs = $$('.svc__tab');
+  const showCat = (t, focus) => {
+    svcTabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).classList.toggle('is-on', on); });
+    if (focus) t.focus({preventScroll: true});
+    const box = t.parentElement; if (box.scrollWidth > box.clientWidth) box.scrollTo({left: t.offsetLeft - box.offsetLeft - 8, behavior: reduce() ? 'auto' : 'smooth'});
+    float.classList.remove('is-on');
+    const rows = $$('.svc', document.getElementById(t.getAttribute('aria-controls')));
+    if (window.gsap && !reduce()) gsap.fromTo(rows, {autoAlpha: 0, y: 10}, {autoAlpha: 1, y: 0, duration: .45, stagger: .04, ease: 'power2.out', clearProps: 'all'});
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  svcTabs.forEach((t, i) => {
+    t.addEventListener('click', () => showCat(t));
+    t.addEventListener('keydown', e => {
+      const k = {ArrowRight: 1, ArrowLeft: -1}[e.key], n = svcTabs.length;
+      if (k) { e.preventDefault(); showCat(svcTabs[(i + k + n) % n], true); }
+      else if (e.key === 'Home') { e.preventDefault(); showCat(svcTabs[0], true); }
+      else if (e.key === 'End') { e.preventDefault(); showCat(svcTabs[n - 1], true); }
+    });
+  });
 
   /* Planos: quantos cartões estão valendo (1, 2 ou 3) → layout */
   const plansEl = $('.plans');
