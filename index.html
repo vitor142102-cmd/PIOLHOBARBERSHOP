@@ -818,6 +818,9 @@ html.js .svc__cath{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
   -webkit-mask:url(assets/img/piolho-logo.svg) left center/contain no-repeat;mask:url(assets/img/piolho-logo.svg) left center/contain no-repeat}
 .mcard.is-tilt .mcard__logo{transition:none}
 .mcard__member{position:absolute;right:20%;top:14%;font:700 10px/1 var(--f-text);letter-spacing:.34em;text-transform:uppercase;color:rgba(244,241,234,.7)}
+.mcard__icos{position:absolute;right:17%;top:34%;display:flex;gap:10px;color:#e63030;opacity:.9;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.mcard__ico{width:clamp(38px,3.4vw,54px);height:clamp(38px,3.4vw,54px);fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.mcard__ico .f,.mcard__ico--fill path{fill:currentColor;stroke:none}
 .mcard__stripe{position:absolute;top:0;bottom:0;right:11%;width:4px;background:linear-gradient(180deg,#ff5a4f,#b01c1c 70%,#7d0d13)}
 .mcard__name{position:absolute;left:8%;right:22%;bottom:21%;font:800 clamp(16px,1.45vw,21px)/1.05 var(--f-poster);text-transform:uppercase;letter-spacing:.005em}
 .mcard__no{position:absolute;left:8%;bottom:10%;font:500 11px/1 ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;letter-spacing:.2em;color:rgba(244,241,234,.55)}
@@ -849,6 +852,7 @@ html.m-anim .plan__pocket{display:block}
 .calc__q input:checked + span{background:var(--papel);color:var(--asfalto);border-color:var(--papel)}
 .calc__q input:focus-visible + span{outline:3px solid var(--piolho);outline-offset:2px}
 .calc__out{margin:0;font:600 17px/1.3 var(--f-text)}
+.calc__note{flex-basis:100%;margin:0;text-align:center;font:600 11px/1.3 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--cinza-2)}
 .calc__out b{font:900 clamp(1.6rem,2.4vw,2.3rem)/1 var(--f-poster);color:var(--piolho-lt);letter-spacing:-.02em}
 @media (max-width:1023.98px){
   .planos__head{grid-template-columns:1fr;gap:20px}.planos__lede{justify-self:start}
@@ -1860,7 +1864,7 @@ html{background:var(--parede)}
           </ol>
         </section>
         </div>
-        <a class="svc-bridge" href="#planos"><span class="svc-bridge__txt">Corta todo mês? No plano sai mais em conta<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 5, 140 14, 297 6"/></svg></span><span class="svc-bridge__arr" aria-hidden="true">↓</span></a>
+        <a class="svc-bridge" href="#planos"><span class="svc-bridge__txt">Corta toda semana? No plano sai mais em conta<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 5, 140 14, 297 6"/></svg></span><span class="svc-bridge__arr" aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
@@ -1868,11 +1872,9 @@ html{background:var(--parede)}
 
 <!-- ===================================================================
      07 · PLANOS MENSAIS — cartão de membro (logo abaixo do cardápio)
-     Quantidade de planos: PENDENTE. O layout se ajusta sozinho a 1, 2 ou 3 cartões (data-n, calculado no JS):
-     1 = cartão grande à esquerda + benefícios à direita · 2 ou 3 = lado a lado (.plan--top um pouco maior).
-     Produção (pendências desligadas): só o cartão genérico [data-pend-off].
-     Prévia: os 2 rascunhos [data-pend]. Quando confirmar, tire o data-pend dos planos reais e apague o genérico.
-     Preços: objeto PRECOS no JS. A calculadora só aparece com o preço do corte avulso e do plano preenchidos.
+     Planos de assinatura do App Barber: Corte Ilimitado R$ 139,90 · Barba Ilimitada R$ 129,90 · Cabelo + Barba Ilimitado R$ 279,90.
+     O layout se ajusta a 1, 2 ou 3 cartões (data-n, calculado no JS). Para destacar um plano: classe .plan--top + .plan__tag.
+     Calculadora: compara o corte avulso (R$ 60) com o Plano Corte Ilimitado (PRECOS no JS).
      =================================================================== -->
 <section class="planos sec bg-asfalto" id="planos" aria-labelledby="planos-h">
   <svg class="edge edge--torn" data-edge="torn" data-fill="#1A1718" data-seed="38" aria-hidden="true"></svg>
@@ -1884,16 +1886,16 @@ html{background:var(--parede)}
         <p class="planos__sub">Cortes ilimitados com vantagens exclusivas.</p>
       </div>
     </header>
-    <div class="plans" data-n="1">
-      <article class="plan" data-pend-off aria-labelledby="plan-mensal-h">
+    <div class="plans" data-n="3">
+      <article class="plan plan--corte" aria-labelledby="plan-corte-h">
         <div class="plan__slot">
-          
           <div class="mcard-wrap">
-            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Plano mensal">
+            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Plano Corte Ilimitado">
               <span class="mcard__logo"></span>
               <span class="mcard__member">Membro</span>
+              <span class="mcard__icos"><svg class="mcard__ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="14" cy="36" r="6"/><circle cx="34" cy="36" r="6"/><path d="M18.5 32 37 6M29.5 32 11 6"/><circle cx="24" cy="25.5" r="1.4" class="f"/></svg></span>
               <span class="mcard__stripe"></span>
-              <span class="mcard__name">Plano mensal</span>
+              <span class="mcard__name">Corte ilimitado</span>
               <span class="mcard__no">Nº 0001</span>
               <span class="mcard__glare"></span>
             </div>
@@ -1901,20 +1903,21 @@ html{background:var(--parede)}
           <span class="plan__pocket" aria-hidden="true"></span>
         </div>
         <div class="plan__info">
-          <h3 class="sr-only" id="plan-mensal-h">Plano mensal</h3>
-          <ul class="plan__inc"><li>Para Corte, Barba ou Corte + Barba</li><li>Vantagens exclusivas de membro</li></ul>
-          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20dos%20planos%20mensais." target="_blank" rel="noopener">Quero ser membro</a>
+          <h3 class="sr-only" id="plan-corte-h">Plano Corte Ilimitado</h3>
+          <ul class="plan__inc"><li>Cortes ilimitados no mês</li><li>Vantagens exclusivas de membro</li></ul>
+          <p class="plan__price">R$ 139,90<small>/mês</small></p>
+          <a class="btn btn--red btn--lg" data-roll data-book data-book-h="Como você prefere assinar?" data-svc="Plano Corte Ilimitado" data-svc-k="Plano" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20assinar%20o%20plano%20Plano%20Corte%20Ilimitado." target="_blank" rel="noopener">Quero ser membro</a>
         </div>
       </article>
-      <article class="plan" data-pend aria-labelledby="plan-corte-h">
+      <article class="plan plan--barba" aria-labelledby="plan-barba-h">
         <div class="plan__slot">
-          
           <div class="mcard-wrap">
-            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Plano Corte">
+            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Barba Ilimitada">
               <span class="mcard__logo"></span>
               <span class="mcard__member">Membro</span>
+              <span class="mcard__icos"><svg class="mcard__ico mcard__ico--fill" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M9 5h5c0 9 3 15 10 15s10-6 10-15h5c0 17-3 31-15 39C12 36 9 22 9 5Z M18.5 30.5c2.4 1.6 8.6 1.6 11 0-2.4-1.3-8.6-1.3-11 0Z"/></svg></span>
               <span class="mcard__stripe"></span>
-              <span class="mcard__name">Plano Corte</span>
+              <span class="mcard__name">Barba ilimitada</span>
               <span class="mcard__no">Nº 0001</span>
               <span class="mcard__glare"></span>
             </div>
@@ -1922,21 +1925,21 @@ html{background:var(--parede)}
           <span class="plan__pocket" aria-hidden="true"></span>
         </div>
         <div class="plan__info">
-          <h3 class="sr-only" id="plan-corte-h">Plano Corte</h3>
-          <ul class="plan__inc"><li>Corte no plano mensal</li><li>Vantagens exclusivas de membro</li></ul>
-          <p class="plan__price"><span class="tbc" data-preco="plano-corte" data-suffix="/mês">R$ XX/mês · a confirmar</span></p>
-          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20Plano%20Corte." target="_blank" rel="noopener">Quero ser membro</a>
+          <h3 class="sr-only" id="plan-barba-h">Barba Ilimitada</h3>
+          <ul class="plan__inc"><li>Barba ilimitada no mês</li><li>Vantagens exclusivas de membro</li></ul>
+          <p class="plan__price">R$ 129,90<small>/mês</small></p>
+          <a class="btn btn--red btn--lg" data-roll data-book data-book-h="Como você prefere assinar?" data-svc="Barba Ilimitada" data-svc-k="Plano" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20assinar%20o%20plano%20Barba%20Ilimitada." target="_blank" rel="noopener">Quero ser membro</a>
         </div>
       </article>
-      <article class="plan" data-pend aria-labelledby="plan-barba-h">
+      <article class="plan plan--corte-barba" aria-labelledby="plan-corte-barba-h">
         <div class="plan__slot">
-          
           <div class="mcard-wrap">
-            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Plano Barba">
+            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Cabelo + Barba Ilimitado">
               <span class="mcard__logo"></span>
               <span class="mcard__member">Membro</span>
+              <span class="mcard__icos"><svg class="mcard__ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="14" cy="36" r="6"/><circle cx="34" cy="36" r="6"/><path d="M18.5 32 37 6M29.5 32 11 6"/><circle cx="24" cy="25.5" r="1.4" class="f"/></svg><svg class="mcard__ico mcard__ico--fill" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M9 5h5c0 9 3 15 10 15s10-6 10-15h5c0 17-3 31-15 39C12 36 9 22 9 5Z M18.5 30.5c2.4 1.6 8.6 1.6 11 0-2.4-1.3-8.6-1.3-11 0Z"/></svg></span>
               <span class="mcard__stripe"></span>
-              <span class="mcard__name">Plano Barba</span>
+              <span class="mcard__name">Cabelo + Barba ilimitado</span>
               <span class="mcard__no">Nº 0001</span>
               <span class="mcard__glare"></span>
             </div>
@@ -1944,43 +1947,22 @@ html{background:var(--parede)}
           <span class="plan__pocket" aria-hidden="true"></span>
         </div>
         <div class="plan__info">
-          <h3 class="sr-only" id="plan-barba-h">Plano Barba</h3>
-          <ul class="plan__inc"><li>Barba no plano mensal</li><li>Vantagens exclusivas de membro</li></ul>
-          <p class="plan__price"><span class="tbc" data-preco="plano-barba" data-suffix="/mês">R$ XX/mês · a confirmar</span></p>
-          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20Plano%20Barba." target="_blank" rel="noopener">Quero ser membro</a>
-        </div>
-      </article>
-      <article class="plan plan--top" data-pend aria-labelledby="plan-corte-barba-h">
-        <div class="plan__slot">
-          <span class="plan__tag">O mais escolhido</span><!-- PENDENTE: qual plano é o mais escolhido -->
-          <div class="mcard-wrap">
-            <div class="mcard" role="img" aria-label="Cartão de membro Piolho, Plano Corte + Barba">
-              <span class="mcard__logo"></span>
-              <span class="mcard__member">Membro</span>
-              <span class="mcard__stripe"></span>
-              <span class="mcard__name">Plano Corte + Barba</span>
-              <span class="mcard__no">Nº 0001</span>
-              <span class="mcard__glare"></span>
-            </div>
-          </div>
-          <span class="plan__pocket" aria-hidden="true"></span>
-        </div>
-        <div class="plan__info">
-          <h3 class="sr-only" id="plan-corte-barba-h">Plano Corte + Barba</h3>
-          <ul class="plan__inc"><li>Corte e barba no plano mensal</li><li>Vantagens exclusivas de membro</li></ul>
-          <p class="plan__price"><span class="tbc" data-preco="plano-corte-barba" data-suffix="/mês">R$ XX/mês · a confirmar</span></p>
-          <a class="btn btn--red btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20saber%20do%20Plano%20Corte%20%2B%20Barba." target="_blank" rel="noopener">Quero ser membro</a>
+          <h3 class="sr-only" id="plan-corte-barba-h">Cabelo + Barba Ilimitado</h3>
+          <ul class="plan__inc"><li>Cabelo e barba ilimitados no mês</li><li>Vantagens exclusivas de membro</li></ul>
+          <p class="plan__price">R$ 279,90<small>/mês</small></p>
+          <a class="btn btn--red btn--lg" data-roll data-book data-book-h="Como você prefere assinar?" data-svc="Cabelo + Barba Ilimitado" data-svc-k="Plano" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20assinar%20o%20plano%20Cabelo%20%2B%20Barba%20Ilimitado." target="_blank" rel="noopener">Quero ser membro</a>
         </div>
       </article>
     </div>
     <div class="calc" data-calc hidden>
       <fieldset class="calc__q">
-        <legend>Eu corto a cada:</legend>
-        <label><input type="radio" name="calc-freq" value="2"><span>15 dias</span></label>
-        <label><input type="radio" name="calc-freq" value="1.43"><span>3 semanas</span></label>
-        <label><input type="radio" name="calc-freq" value="1" checked><span>1 mês</span></label>
+        <legend>Eu corto:</legend>
+        <label><input type="radio" name="calc-freq" value="4.3" checked><span>Toda semana</span></label>
+        <label><input type="radio" name="calc-freq" value="3"><span>A cada 10 dias</span></label>
+        <label><input type="radio" name="calc-freq" value="2"><span>A cada 15 dias</span></label>
       </fieldset>
       <p class="calc__out" aria-live="polite"></p>
+      <p class="calc__note">Corte avulso R$ 60 × Plano Corte Ilimitado R$ 139,90/mês</p>
     </div>
   </div>
 </section>
@@ -2185,7 +2167,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const a = e.target.closest('a[data-book]');
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); opener = a; waA.href = a.href;
-      const svc = a.dataset.svc; svcP.hidden = !svc; svcP.textContent = svc ? 'Serviço: ' + svc : '';
+      const svc = a.dataset.svc; svcP.hidden = !svc; svcP.textContent = svc ? (a.dataset.svcK || 'Serviço') + ': ' + svc : '';
+      $('#book-h').textContent = a.dataset.bookH || 'Como você prefere marcar?';
+      $('.book__k', book).textContent = a.dataset.bookH ? 'Assinar' : 'Agendar';
       if (lenis) lenis.stop();
       book.showModal();
     });
@@ -2643,11 +2627,11 @@ document.addEventListener('DOMContentLoaded', () => {
     sync();
   })();
 
-  /* PREÇOS DOS PLANOS — preencha quando a casa confirmar (null = pendente). Os serviços avulsos já vêm do App Barber, no HTML do cardápio.
+  /* PREÇOS (App Barber) — usados pela calculadora de economia dos planos. Os serviços avulsos já vêm do App Barber, no HTML do cardápio.
      Valor em reais (ex.: 45) e tempo em minutos (ex.: 40). Preenchido, o selo amarelo some e o valor aparece
      no cardápio, nos cartões de membro e na calculadora de economia. */
   const PRECOS = {corte: 60, barba: 55, 'corte-barba': 110, /* avulsos, do App Barber */
-    'plano-corte': null, 'plano-barba': null, 'plano-corte-barba': null}; /* planos: pendentes */
+    'plano-corte': 139.9, 'plano-barba': 129.9, 'plano-corte-barba': 279.9}; /* assinaturas, do App Barber */
   const TEMPOS = {};
   const isNum = v => typeof v === 'number' && isFinite(v);
   const brl = v => 'R$ ' + (Number.isInteger(v) ? v : v.toFixed(2).replace('.', ','));
@@ -2740,7 +2724,7 @@ document.addEventListener('DOMContentLoaded', () => {
     calc.hidden = false; const out = $('.calc__out', calc);
     const upd = () => {
       const per = parseFloat($('input:checked', calc).value), s = Math.round(PRECOS.corte * per - PRECOS['plano-corte']);
-      out.innerHTML = s > 0 ? `Você economiza <b>${brl(s)}</b> por mês no plano` : 'Nesse ritmo, o corte avulso ainda sai mais em conta.';
+      out.innerHTML = s > 0 ? `Você economiza <b>${brl(s)}</b> por mês no plano` : 'Nesse ritmo, o corte avulso sai mais em conta. O plano compensa a partir de 3 cortes no mês.';
     };
     calc.addEventListener('change', upd); upd();
   }
