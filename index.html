@@ -696,37 +696,80 @@ html.has-pre body{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.svc__body{transition:none}}
 
 /* =====================================================================
-   12. CURSO (1 tela · lambe-lambe kraft colado no asfalto)
+   12. CURSO (1 tela · o Piolho no palco de fundo, P&B, e o caminho em 3 lambes)
    ===================================================================== */
-.lp{position:relative;z-index:var(--z,1);filter:drop-shadow(0 20px 22px rgba(0,0,0,.28)) drop-shadow(0 2px 2px rgba(0,0,0,.15));transition:translate var(--t-ui) var(--ease-out)}
-.lp:hover{translate:0 -4px}
-.lp__paste{transform:rotate(var(--r,0deg));transform-origin:50% 0}
-.lp .paper{padding:clamp(26px,3.2vw,48px)}
-.lp__top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:16px;border-bottom:3px solid var(--asfalto);font:700 12px/1.3 var(--f-text);letter-spacing:.14em;text-transform:uppercase}
-.lp__title{font:900 clamp(2.3rem,4.2vw,4.6rem)/.86 var(--f-poster);text-transform:uppercase;letter-spacing:-.035em;margin:clamp(20px,2.4vw,30px) 0 clamp(14px,1.6vw,22px)}
-.lp__sub{font-size:clamp(17px,1.2vw + 6px,21px);line-height:1.4;max-width:46ch;font-weight:600}
-.lp__list{margin-top:clamp(20px,2.2vw,28px);border-top:1.5px dashed rgba(26,23,22,.4)}
-.lp__list li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1.5px dashed rgba(26,23,22,.4);font:700 12px/1.3 var(--f-text);letter-spacing:.1em;text-transform:uppercase}
-.lp__foot{margin-top:clamp(22px,2.6vw,34px);display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
-.hl{background:linear-gradient(transparent 52%,var(--hl,var(--lima)) 52% 92%,transparent 92%);padding:0 .06em}
-.sticker{position:absolute;z-index:5;display:grid;place-items:center;text-align:center;border:2.5px solid var(--asfalto);font:900 italic 14px/1 var(--f-poster);text-transform:uppercase;letter-spacing:.02em;box-shadow:4px 4px 0 var(--asfalto)}
-.sticker--rect{background:var(--amarelo);padding:10px 14px;transform:rotate(-6deg);right:-14px;top:-22px;font-size:15px;color:var(--tinta)}
-.lp__pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:22px}
-.lp__pas li{display:grid;gap:6px;align-content:start;font-size:15px;line-height:1.4}
-.lp__pas b{font:900 italic 12px var(--f-poster);letter-spacing:.06em;text-transform:uppercase;color:var(--piolho-ink)}
-.curso{padding-block:clamp(84px,10vh,130px)}
-.curso__grid{align-items:center;row-gap:44px}
-.curso .lp__title{font-size:clamp(2.2rem,3.4vw,3.7rem)}
-.curso .lp .paper{padding:clamp(24px,2.6vw,40px)}
-.curso__intro{grid-column:1 / span 4;display:grid;gap:40px;justify-items:start}
-.curso__doodle .doodle{position:relative;--s:120px;transform:rotate(-18deg)}
-.curso .lp--curso{grid-column:5 / span 8;--r:1.2deg}
+.curso{position:relative;overflow:hidden;color:var(--papel);min-height:clamp(680px,100svh,1000px);display:flex;align-items:center;padding-block:clamp(72px,9vh,120px)}
+.curso__bg{position:absolute;z-index:0;top:0;bottom:0;right:0;width:min(62%,1100px);margin:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(0deg,transparent 0%,#000 26%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(0deg,transparent 0%,#000 26%);mask-composite:intersect}
+.curso__bg img{width:100%;height:100%;object-fit:cover;object-position:60% 18%;filter:grayscale(1) contrast(1.08) brightness(.9)}
+.curso__bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(18,16,17,.55) 0%,rgba(18,16,17,0) 60%),
+  linear-gradient(180deg,rgba(18,16,17,.75) 0%,rgba(18,16,17,0) 22%),
+  radial-gradient(60% 50% at 70% 30%,rgba(230,48,48,.10),transparent 70%)}
+.curso__tag{position:absolute;z-index:2;right:clamp(16px,4vw,64px);bottom:clamp(28px,6vh,64px);font:700 11px/1 var(--f-text);letter-spacing:.2em;text-transform:uppercase;color:var(--cinza-2);display:flex;align-items:center;gap:10px}
+.curso__tag::before{content:"";width:28px;height:1.5px;background:var(--piolho)}
+.curso__in{position:relative;z-index:1}
+.curso__copy{max-width:min(780px,60%);display:grid;justify-items:start}
+.curso .ttl__main{font-size:clamp(3rem,5.8vw,6.2rem)}
+.curso__hl{margin:clamp(18px,2vw,28px) 0 0;font:900 clamp(2.4rem,4.6vw,4.6rem)/.9 var(--f-poster);text-transform:uppercase;letter-spacing:-.04em}
+.curso__hl .l{display:block;overflow:hidden;padding:.14em .06em .06em 0;margin-top:-.14em}
+.curso__hl .l > span{display:block}
+.curso__hl em{font-style:normal;color:var(--papel);background:linear-gradient(transparent 56%,var(--piolho-btn) 56% 94%,transparent 94%);padding:0 .06em}
+.curso__lede{margin:clamp(18px,2vw,26px) 0 0;max-width:46ch;font:500 clamp(16px,.5vw + 13px,19px)/1.5 var(--f-text);color:var(--cinza-2)}
+/* o caminho em 3 lambes de papel */
+.curso__pas{list-style:none;margin:clamp(22px,2.4vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);width:100%}
+.curso__lambe{position:relative;display:grid;gap:6px;align-content:start;padding:15px 14px 15px;color:var(--tinta);background-color:var(--papel);background-image:var(--paper-fiber);
+  transform:rotate(var(--r,-1.2deg));box-shadow:0 16px 26px -14px rgba(0,0,0,.7),0 2px 3px rgba(0,0,0,.25);font:500 14.5px/1.4 var(--f-text)}
+.curso__lambe:nth-child(2){--r:1deg;background-color:var(--papel-cinza)}
+.curso__lambe:nth-child(3){--r:-.6deg}
+.curso__lambe .tape{width:64px;height:20px;top:-10px}
+.curso__lambe b{font:900 italic 12px/1.1 var(--f-poster);letter-spacing:.06em;text-transform:uppercase;color:var(--piolho-ink)}
+.curso__cta{position:relative;margin-top:clamp(24px,2.8vw,38px);display:flex;align-items:center;gap:22px}
+.curso__vagas{display:inline-block;padding:9px 13px;background:var(--amarelo);color:var(--tinta);border:2.5px solid var(--asfalto);box-shadow:4px 4px 0 var(--asfalto);font:900 italic 13px/1 var(--f-poster);text-transform:uppercase;transform:rotate(-6deg)}
+.curso__meta{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font:700 12px/1.3 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--cinza-2)}
+.curso__meta li:first-child::before{content:"✶";color:var(--piolho-lt);margin-right:8px}
+.curso .ttl__bar{background:var(--papel)}
 @media (max-width:1023.98px){
-  .curso__intro,.curso .lp--curso{grid-column:1/-1}
-  .curso__doodle{display:none}
-  .lp__pas{grid-template-columns:1fr}
-  .sticker--rect{right:-6px}
+  .curso{display:block;min-height:0;padding-top:0}
+  .curso__bg{position:relative;width:100%;height:clamp(380px,72vw,620px);margin-bottom:-120px;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 40%);mask-image:linear-gradient(0deg,transparent 0%,#000 40%)}
+  .curso__bg img{object-position:58% 12%}
+  .curso__bg::after{background:linear-gradient(180deg,rgba(18,16,17,.7) 0%,rgba(18,16,17,0) 25%)}
+  .curso__tag{top:clamp(300px,58vw,500px);bottom:auto}
+  .curso__copy{max-width:none}
+  .curso__pas{grid-template-columns:1fr;gap:18px}
+  .curso__lambe{max-width:440px}
 }
+@media (max-width:767.98px){
+  .curso__cta{flex-wrap:wrap}
+  .curso__cta .btn--xl{width:100%}
+  .curso__vagas{position:absolute;right:-4px;top:-20px}
+}
+
+/* =====================================================================
+   12b. AGENDAR — escolha App Barber × WhatsApp (dialog)
+   ===================================================================== */
+.book{border:0;padding:0;margin:auto;background:transparent;width:min(540px,calc(100vw - 28px));max-width:none;max-height:none;color:var(--tinta);overflow:visible}
+.book::backdrop{background:rgba(10,9,9,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.book[open]{animation:book-in .45s var(--ease-out)}
+@keyframes book-in{from{opacity:0;transform:translateY(18px) rotate(1.5deg)}to{opacity:1;transform:none}}
+.book__in{position:relative;padding:clamp(26px,4vw,40px);transform:rotate(-.8deg);box-shadow:0 34px 70px -24px rgba(0,0,0,.85),0 3px 8px rgba(0,0,0,.4)}
+.book__x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;font:600 30px/1 var(--f-text);color:var(--tinta)}
+.book__x:focus-visible{outline:3px solid var(--piolho);outline-offset:-4px}
+.book__k{margin:0;font:700 12px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--piolho-ink)}
+.book__h{margin:10px 0 0;font:400 clamp(2rem,4.6vw,2.8rem)/.95 var(--f-goth)}
+.book__svc{margin:12px 0 0;font:700 12px/1.3 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
+.book__opts{display:grid;gap:14px;margin-top:24px}
+.book__opt{position:relative;display:grid;gap:4px;padding:16px 18px 16px 66px;background:var(--papel);border:2.5px solid var(--asfalto);box-shadow:4px 4px 0 var(--asfalto);transition:transform var(--t-ui) var(--ease-out),box-shadow var(--t-ui) var(--ease-out)}
+.book__opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--asfalto)}
+.book__opt:focus-visible{outline:3px solid var(--piolho);outline-offset:3px}
+.book__opt--app{background:var(--asfalto);color:var(--papel);box-shadow:4px 4px 0 var(--piolho)}
+.book__opt--app:hover{box-shadow:6px 6px 0 var(--piolho)}
+.book__ico{position:absolute;left:18px;top:17px;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.book__opt b{font:900 18px/1.1 var(--f-poster);letter-spacing:-.01em;text-transform:uppercase}
+.book__opt span{font:500 14.5px/1.4 var(--f-text);color:var(--tinta-2)}
+.book__opt--app span{color:var(--cinza-2)}
+.book__opt small{font:600 12px/1.3 var(--f-text);color:var(--piolho-lt)}
+.book__opt small[hidden]{display:none}
 
 /* =====================================================================
    13. PLANOS MENSAIS (cartão de membro · logo abaixo do cardápio)
@@ -945,7 +988,7 @@ html{background:var(--muro);color:var(--papel)}
 .menu__foot{border-top-color:var(--papel)}
 .pre__in{color:var(--papel)}
 .doodle{color:var(--c,var(--papel))}
-.hero__arrow,.tl__when .doodle,.curso__doodle .doodle{--c:var(--papel)}
+.hero__arrow,.tl__when .doodle{--c:var(--papel)}
 .burst{color:var(--asfalto)}
 .burst svg polygon{fill:var(--papel)}
 .stamp{color:var(--papel)}
@@ -1504,38 +1547,36 @@ html{background:var(--parede)}
 </section>
 
 <!-- ===================================================================
-     05 · CURSO — Barbeiro de Sucesso (1 tela): o lambe-lambe do curso, agora com seção própria
+     05 · CURSO — Barbeiro de Sucesso (1 tela): o Piolho no palco de fundo, frase que pega na dor,
+     3 lambes com o caminho e CTA. Foto: assets/img/cleiton-palco-hero (P&B, palco).
      =================================================================== -->
-<section class="curso sec bg-asfalto" id="curso" aria-labelledby="curso-h">
+<section class="curso bg-asfalto" id="curso" aria-labelledby="curso-h">
   <svg class="edge edge--torn" data-edge="torn" data-fill="#1A1718" data-seed="27" aria-hidden="true"></svg>
-  <div class="wrap grid curso__grid">
-    <div class="curso__intro">
-      <h2 class="ttl" id="curso-h"><span class="ttl__main">O curso</span><span class="ttl__sup">05 · Barbeiro de Sucesso</span><span class="ttl__bar" aria-hidden="true"></span></h2>
-      <div class="curso__doodle" aria-hidden="true"><svg class="doodle" data-doodle="comb" viewBox="0 0 100 100"></svg></div>
-    </div>
-    <article class="lp lp--curso" aria-labelledby="curso-t">
-      <span class="tape tape--t" aria-hidden="true"></span>
-      <div class="lp__paste">
-        <div class="paper paper--kraft" data-torn="52">
-          <div class="lp__top"><span>Curso Barbeiro de Sucesso</span><span>Presencial</span></div>
-          <h3 class="lp__title" id="curso-t">Pra quem quer viver da tesoura, <span class="hl" style="--hl:var(--amarelo)">não de bico.</span></h3>
-          <p class="lp__sub">Curso presencial com quem saiu da garagem e chegou ao palco. Técnica, postura e o caminho pra construir o seu nome.</p>
-          <ol class="lp__pas">
-            <li><b>O problema</b><span>Você corta bem e mesmo assim a agenda não lota.</span></li>
-            <li><b>O que pesa</b><span>Técnica sozinha não segura cliente. Sem postura, imagem e método, o talento fica escondido atrás da cadeira.</span></li>
-            <li><b>O caminho</b><span>O Barbeiro de Sucesso junta técnica com o que levou a Piolho da garagem ao palco.</span></li>
-          </ol>
-          <ul class="lp__list">
-            <li><span>Formato</span><span>Presencial · Jaraguá do Sul</span></li>
-            <li data-pend><span>Próxima turma</span><span class="tbc">a confirmar</span></li>
-            <li data-pend><span>Carga horária</span><span class="tbc">a confirmar</span></li>
-            <li data-pend><span>Investimento</span><span class="tbc">a confirmar</span></li>
-          </ul>
-          <div class="lp__foot"><a class="btn btn--ink btn--lg" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Tenho%20interesse%20no%20curso%20Barbeiro%20de%20Sucesso." target="_blank" rel="noopener">Quero minha vaga</a></div>
-        </div>
+  <figure class="curso__bg" aria-hidden="true">
+    <img src="assets/img/cleiton-palco-hero-1170.webp" srcset="assets/img/cleiton-palco-hero-720.webp 720w, assets/img/cleiton-palco-hero-1170.webp 1170w" sizes="(min-width:1024px) 60vw, 100vw" width="1170" height="1560" loading="lazy" decoding="async" alt="">
+  </figure>
+  <span class="curso__tag" aria-hidden="true">Piolho no palco</span>
+  <div class="wrap curso__in">
+    <div class="curso__copy">
+      <h2 class="ttl" id="curso-h"><span class="ttl__main">O curso</span><span class="ttl__sup">05 · Barbeiro de Sucesso · presencial</span><span class="ttl__bar" aria-hidden="true"></span></h2>
+      <p class="curso__hl"><span class="l"><span>Você corta bem.</span></span><span class="l"><span>Por que a agenda</span></span><span class="l"><span><em>não lota?</em></span></span></p>
+      <p class="curso__lede">Técnica sozinha não segura cliente. No Barbeiro de Sucesso, o Piolho passa o que levou a casa da garagem ao palco: técnica, postura, imagem e método pra construir o seu nome.</p>
+      <ol class="curso__pas">
+        <li class="curso__lambe"><span class="tape tape--t" aria-hidden="true"></span><b>01 · O problema</b><span>Você corta bem e mesmo assim a agenda não lota.</span></li>
+        <li class="curso__lambe"><span class="tape tape--t" aria-hidden="true"></span><b>02 · O que pesa</b><span>Sem postura, imagem e método, o talento fica escondido atrás da cadeira.</span></li>
+        <li class="curso__lambe"><span class="tape tape--t" aria-hidden="true"></span><b>03 · O caminho</b><span>Técnica junto com o que levou a Piolho da garagem ao palco.</span></li>
+      </ol>
+      <div class="curso__cta">
+        <a class="btn btn--red btn--xl" data-roll href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Tenho%20interesse%20no%20curso%20Barbeiro%20de%20Sucesso." target="_blank" rel="noopener">Quero minha vaga</a>
+        <span class="curso__vagas" aria-hidden="true">Vagas limitadas</span>
       </div>
-      <span class="sticker sticker--rect" aria-hidden="true">Vagas limitadas</span>
-    </article>
+      <ul class="curso__meta">
+        <li>Presencial · Jaraguá do Sul</li>
+        <li class="tbc">Próxima turma a confirmar</li>
+        <li class="tbc">Carga horária a confirmar</li>
+        <li class="tbc">Investimento a confirmar</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1567,7 +1608,7 @@ html{background:var(--parede)}
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-corte-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
               <p class="svc__desc">Máquina, tesoura e navalha no formato do seu rosto. Do degradê ao mullet.</p>
               <p class="svc__meta"><span class="tbc" data-tempo="corte">Tempo a confirmar</span><span class="tbc" data-preco="corte">Preço a confirmar</span></p>
-              <a class="svc__go" data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte." target="_blank" rel="noopener" aria-label="Agendar Corte no WhatsApp"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              <a class="svc__go" data-book data-svc="Corte" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte." target="_blank" rel="noopener" aria-label="Agendar Corte"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
             </div></div>
           </li>
           <li class="svc">
@@ -1579,7 +1620,7 @@ html{background:var(--parede)}
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-barba-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
               <p class="svc__desc">Desenho, alinhamento e acabamento. A barba no mesmo nível do corte.</p>
               <p class="svc__meta"><span class="tbc" data-tempo="barba">Tempo a confirmar</span><span class="tbc" data-preco="barba">Preço a confirmar</span></p>
-              <a class="svc__go" data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Barba." target="_blank" rel="noopener" aria-label="Agendar Barba no WhatsApp"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              <a class="svc__go" data-book data-svc="Barba" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Barba." target="_blank" rel="noopener" aria-label="Agendar Barba"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
             </div></div>
           </li>
           <li class="svc">
@@ -1591,7 +1632,7 @@ html{background:var(--parede)}
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-corte-barba-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
               <p class="svc__desc">O combo pra sair pronto: cabelo e barba conversando entre si.</p>
               <p class="svc__meta"><span class="tbc" data-tempo="corte-barba">Tempo a confirmar</span><span class="tbc" data-preco="corte-barba">Preço a confirmar</span></p>
-              <a class="svc__go" data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte%20%2B%20Barba." target="_blank" rel="noopener" aria-label="Agendar Corte + Barba no WhatsApp"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              <a class="svc__go" data-book data-svc="Corte + Barba" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Corte%20%2B%20Barba." target="_blank" rel="noopener" aria-label="Agendar Corte + Barba"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
             </div></div>
           </li>
           <li class="svc">
@@ -1603,7 +1644,7 @@ html{background:var(--parede)}
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-nevou-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
               <p class="svc__desc">Platinado branco gelo. O clássico de fim de ano, com cuidado com o fio.</p>
               <p class="svc__meta"><span class="tbc" data-tempo="nevou">Tempo a confirmar</span><span class="tbc" data-preco="nevou">Preço a confirmar</span></p>
-              <a class="svc__go" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Nevou." target="_blank" rel="noopener" aria-label="Agendar Nevou no WhatsApp"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              <a class="svc__go" data-book data-svc="Nevou" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Nevou." target="_blank" rel="noopener" aria-label="Agendar Nevou"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
             </div></div>
           </li>
           <li class="svc">
@@ -1615,7 +1656,7 @@ html{background:var(--parede)}
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-crazy-color-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
               <p class="svc__desc">Cor autoral, desenho e pintura na cabeça. A gente cria junto com você.</p>
               <p class="svc__meta"><span>Sob avaliação</span><span class="tbc" data-tempo="crazy-color">Tempo a confirmar</span><span class="tbc" data-preco="crazy-color">Preço a confirmar</span></p>
-              <a class="svc__go" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Crazy%20Color%20%2F%20Hair%20Art." target="_blank" rel="noopener" aria-label="Agendar Crazy Color / Hair Art no WhatsApp"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              <a class="svc__go" data-book data-svc="Crazy Color / Hair Art" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Crazy%20Color%20%2F%20Hair%20Art." target="_blank" rel="noopener" aria-label="Agendar Crazy Color / Hair Art"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
             </div></div>
           </li>
           <li class="svc">
@@ -1627,7 +1668,7 @@ html{background:var(--parede)}
               <div class="svc__photo" aria-hidden="true"><figure class="print"><div class="print__media" style="--ar:4/5"><img data-src="assets/img/servico-penteado-900.webp" width="900" height="1125" decoding="async" alt=""></div></figure></div>
               <p class="svc__desc">Textura e movimento pra ocasião.</p><!-- PENDENTE: quem atende o penteado e como funciona -->
               <p class="svc__meta"><span class="tbc" data-tempo="penteado">Tempo a confirmar</span><span class="tbc" data-preco="penteado">Preço a confirmar</span></p>
-              <a class="svc__go" data-book href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Penteado%20%26%20finaliza%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Agendar Penteado &amp; finalização no WhatsApp"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
+              <a class="svc__go" data-book data-svc="Penteado &amp; finalização" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho!%20Quero%20agendar%3A%20Penteado%20%26%20finaliza%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Agendar Penteado &amp; finalização"><span class="svc__go-d">Agendar</span><span class="svc__go-m">Agendar este serviço</span><span aria-hidden="true">→</span></a>
             </div></div>
           </li>
           <li class="svc" data-nophoto>
@@ -1882,6 +1923,27 @@ html{background:var(--parede)}
 
 <div class="svc-float" aria-hidden="true"><figure class="print"><div class="print__media"><img alt="" width="900" height="1125" decoding="async"></div></figure></div>
 
+<!-- Agendar: todo link [data-book] abre esta escolha (App Barber × WhatsApp). Link do perfil: APP_BARBER_URL no JS. -->
+<dialog class="book" aria-labelledby="book-h">
+  <div class="book__in paper">
+    <button class="book__x" type="button" aria-label="Fechar"><span aria-hidden="true">×</span></button>
+    <p class="book__k">Agendar</p>
+    <h2 class="book__h" id="book-h">Como você prefere marcar?</h2>
+    <p class="book__svc" hidden></p>
+    <div class="book__opts">
+      <a class="book__opt book__opt--app" autofocus href="https://www.appbarber.com.br/" target="_blank" rel="noopener">
+        <svg class="book__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3M9 9.5h6M9 12.5h4"/></svg>
+        <b>App Barber</b><span>Agende direto pelo aplicativo, no iPhone ou no Android.</span>
+        <small class="book__hint">No app, procure por “Piolho Barber Shop”.</small>
+      </a>
+      <a class="book__opt book__opt--wa" href="https://api.whatsapp.com/send?phone=5547997718257&amp;text=Eai%20Piolho,%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!" target="_blank" rel="noopener">
+        <svg class="book__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.2 8.8c.2 2.6 2.3 4.9 5 5.6"/></svg>
+        <b>WhatsApp</b><span>Manda a mensagem e a gente confirma o horário.</span>
+      </a>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="lightbox" aria-label="Obra ampliada">
   <div class="lb__top"><span class="label lb__count">01 / 08</span><button class="lb__btn lb__close" type="button">Fechar ✕</button></div>
   <div class="lb__stage"></div>
@@ -1909,9 +1971,31 @@ document.addEventListener('DOMContentLoaded', () => {
   let lenis = null;
   if (reduce()) root.classList.add('m-reduce');
 
-  /* App Barber: cole o link do perfil aqui e todos os "Agendar" passam a abrir o app. */
+  /* AGENDAR — todo link [data-book] abre a escolha: App Barber ou WhatsApp (o WhatsApp leva a mensagem do botão).
+     APP_BARBER_URL: cole aqui o link do perfil da Piolho no App Barber. Vazio = leva à loja do app (iPhone/Android). */
   const APP_BARBER_URL = '';
-  if (APP_BARBER_URL) $$('[data-book]').forEach(a => a.href = APP_BARBER_URL);
+  const ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const APP_STORE = isIOS ? 'https://apps.apple.com/br/app/id6450795073'
+    : /Android/.test(ua) ? 'https://play.google.com/store/apps/details?id=br.com.starapp.appbarbercli' : 'https://www.appbarber.com.br/';
+  const book = $('.book');
+  if (book && typeof book.showModal === 'function') {
+    const appA = $('.book__opt--app', book), waA = $('.book__opt--wa', book), svcP = $('.book__svc', book), hint = $('.book__hint', book);
+    appA.href = APP_BARBER_URL || APP_STORE; hint.hidden = !!APP_BARBER_URL;
+    let opener = null;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[data-book]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); opener = a; waA.href = a.href;
+      const svc = a.dataset.svc; svcP.hidden = !svc; svcP.textContent = svc ? 'Serviço: ' + svc : '';
+      if (lenis) lenis.stop();
+      book.showModal();
+    });
+    book.addEventListener('close', () => { if (lenis) lenis.start(); if (opener) opener.focus({preventScroll: true}); });
+    $('.book__x', book).addEventListener('click', () => book.close());
+    book.addEventListener('click', e => { if (e.target === book) book.close(); });
+    $$('.book__opt', book).forEach(o => o.addEventListener('click', () => setTimeout(() => book.close(), 60)));
+  }
+
 
   /* =================================================================
      KIT GRÁFICO PROCEDURAL — tudo com seed fixa (não muda no reload)
@@ -2706,14 +2790,15 @@ document.addEventListener('DOMContentLoaded', () => {
         ScrollTrigger.create({trigger: it, start: 'top 72%', onEnter: () => { it.classList.add('is-on'); if (hasDraw) gsap.to(circ, {drawSVG: '100%', duration: .8, ease: 'power2.out'}); }, onLeaveBack: () => it.classList.remove('is-on')});
       });
 
-      /* --- 05 CURSO: o lambe-lambe desce e cola --- */
+      /* --- 05 CURSO: o Piolho aparece no palco, a frase sobe com máscara, os lambes colam --- */
+      gsap.fromTo('.curso__bg img', {scale: 1.12}, {scale: 1, ease: 'none', scrollTrigger: {trigger: '.curso', start: 'top bottom', end: 'bottom top', scrub: true}});
+      gsap.from('.curso__bg', {autoAlpha: 0, duration: 1.4, ease: 'power1.out', scrollTrigger: once('.curso', 'top 75%')});
       gsap.from(['.curso .ttl__main', '.curso .ttl__sup', '.curso .ttl__bar'], {autoAlpha: 0, y: 24, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: once('.curso', 'top 70%')});
-      $$('.lp__paste').forEach(p => {
-        const rot = parseFloat(getComputedStyle(p).getPropertyValue('--r')) || 0;
-        gsap.fromTo(p, {clipPath: 'inset(0% 0% 100% 0%)', rotation: 0, y: -18}, {clipPath: 'inset(0% 0% -2% 0%)', rotation: rot, y: 0, duration: desk ? 1.3 : .9, ease: 'power3.out', scrollTrigger: once(p, 'top 85%')});
-      });
-      gsap.from('.curso .sticker', {scale: .6, rotation: '+=20', autoAlpha: 0, duration: .8, ease: 'expo.out', delay: .6, scrollTrigger: once('.lp--curso', 'top 75%')});
-      draw(strokes('.curso__doodle'), {scrollTrigger: once('.curso', 'top 60%')});
+      gsap.from('.curso__hl .l > span', {yPercent: 108, duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: once('.curso__hl', 'top 85%')});
+      gsap.from(['.curso__lede', '.curso__tag'], {autoAlpha: 0, y: 14, duration: .9, ease: 'expo.out', delay: .35, scrollTrigger: once('.curso__hl', 'top 85%')});
+      $$('.curso__lambe').forEach((el, i) => gsap.from(el, {clipPath: 'inset(0% 0% 100% 0%)', y: -14, rotation: 0, duration: .9, delay: desk ? i * .12 : 0, ease: 'power3.out', scrollTrigger: once('.curso__pas', 'top 88%')}));
+      gsap.from('.curso__cta > *, .curso__meta', {autoAlpha: 0, y: 14, duration: .8, stagger: .1, ease: 'expo.out', scrollTrigger: once('.curso__cta', 'top 92%')});
+      gsap.from('.curso__vagas', {scale: .6, rotation: '+=20', duration: .7, ease: 'back.out(2)', delay: .3, scrollTrigger: once('.curso__cta', 'top 92%')});
 
       /* --- 06 SERVIÇOS: o pôster cola no muro · a ponte para os planos é riscada a marcador --- */
       gsap.from('.menu-poster', {y: -40, rotation: -3, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: once('.servicos', 'top 70%')});
